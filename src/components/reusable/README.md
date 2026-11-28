@@ -8,7 +8,36 @@ Copy one into another repo as is.
 |---|---|---|
 | [PhotoViewer.astro](PhotoViewer.astro) | The one photo viewer (lightbox) for a page: every content picture, gallery button and link to an image file opens in it, with its caption and date; ‹ › between pictures. From Deovandski/Deovandski, with translatable words and dates in the page's language. | Every page (in `Base.astro`) |
 | [InstallApp.astro](InstallApp.astro) | An "Install app" button for an installable site (PWA): shown only when the browser can install it right now, otherwise a short line on how (open in Chrome on Android, Share → Add to Home Screen on iPhone), and "You’re using the installed app" inside the app. From Deovandski/Deovandski (Deovandski#292), unchanged. | Settings › App (#17) |
+| [PixelLoader.astro](PixelLoader.astro) | A full-screen "one moment" cover while a page loads: a pixel-art sprite (drawn from shapes on a 32 × 32 grid at build time, no image file) under a speech bubble. Lifts once the page's scripts and fonts are ready. From Deovandski/Deovandski (Deovandski#337), unchanged. | Every page (first in `Base.astro`): Peeta, "Please wait a sec" (#21) |
 | [TerminalScreen.astro](TerminalScreen.astro) | An old-school computer terminal (green on black, amber headings, scan lines, blinking cursor) that types its text out one character at a time, fast. Click or any key shows it all; reduced motion shows it all at once. New here (nothing like it in the other repos). | Stats for nerds (`/debug/`, #19) |
+
+## PixelLoader
+
+```astro
+---
+import PixelLoader from './reusable/PixelLoader.astro';
+import { LOADER } from '../lib/loader';
+---
+<!-- once, first thing in <body> -->
+<PixelLoader shapes={LOADER.shapes} text={LOADER.text} label={LOADER.label} />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `shapes` | (required) | The sprite on a 32 × 32 grid: `ellipse`, `rect`, `poly` and `px` shapes, each with a colour `c`. Later shapes paint over earlier ones. The same format as Deovandski's `PixelPet`. |
+| `text` | (required) | What the speech bubble says. |
+| `label` | `Loading` | What screen readers hear while it shows. |
+| `outline` | `#111` | The sprite's outline colour, or `none`. |
+
+A full-screen cover shown while the page loads, so nobody sees it half laid out. It lifts once the page's scripts have
+run and its fonts are in (at most 1.5 s for fonts, 8 s in all), lifts at once on Back, and never shows without
+JavaScript. Theming: `--loader-bg` (set to `--night` in `site.css`), `--loader-bubble`, `--loader-ink`, `--loader-px`.
+The sprite bobs and the dots blink only without prefers-reduced-motion.
+
+**Changing the character or the words (for a new repo):** edit `src/lib/loader.ts`, the one source for both. Draw the
+character on a 32 × 32 grid with the shapes above (the black outline is added for you). The drawing must come from the
+author's art or say-so. New words are English; run the translation loop afterwards so every language gets them.
+The template ships with Peeta saying "Please wait a sec", as on deovandski.com.
 
 ## PhotoViewer
 

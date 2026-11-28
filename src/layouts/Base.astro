@@ -5,6 +5,8 @@ import '../styles/site.css';
 import Gear from '../components/Gear.astro';
 import SettingsDialog from '../components/SettingsDialog.astro';
 import PhotoViewer from '../components/reusable/PhotoViewer.astro';
+import PixelLoader from '../components/reusable/PixelLoader.astro';
+import { LOADER } from '../lib/loader';
 import { BASE, NAV, REPO_URL, SITE_NAME, STORAGE_KEY, THEME_COLOR, url } from '../lib/site';
 
 interface Props {
@@ -69,6 +71,9 @@ const markdownTwin = Astro.url.pathname.endsWith('/') && !/\/404\/?$/.test(Astro
   </script>
 </head>
 <body class={bodyClass}>
+  <!-- Loading screen: first in <body>, lifts once the page is laid out (sprite and words: src/lib/loader.ts).
+       The wrapper puts its words with the shared translations, since every page has them. -->
+  <div class="i18n-shared" style="display: contents"><PixelLoader shapes={LOADER.shapes} text={LOADER.text} label={LOADER.label} /></div>
   <a class="skip" href="#main">Skip to content</a>
   <div class="wrap">
     <header class="top">

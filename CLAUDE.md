@@ -61,6 +61,7 @@ Anything shown or used in more than one place (a widget, game, gallery, text, na
 | Verify the site in Google Search Console | Put Google's `google….html` file in `public/` exactly as it came (same name, same one line) and **never remove it**: Search Console re-checks it, and removing it un-verifies the site. A custom domain can use a DNS record instead (no file). Then Deo presses Verify and submits `sitemap.xml`. Steps: [docs/GOOGLE-SEARCH-CONSOLE.md](docs/GOOGLE-SEARCH-CONSOLE.md). |
 | Keep a page out of search engines | `<Base noindex …>`. It's also left out of `sitemap.xml`, `llms.txt` and the Markdown copies. |
 | Show a build fact on the debug page | Add it to `tools/stats.ts` (it ends up in `stats.json`), then a line in `src/pages/debug.astro` and a `set()` in `src/scripts/debug.ts`. |
+| Change the loading screen | The character and the bubble's words: `src/lib/loader.ts` (the one source). The component is `src/components/reusable/PixelLoader.astro`, first in `<body>` in `Base.astro`; its colour is `--loader-bg` in `site.css`. A new character must come from the author's art or say-so; new words need the translation loop. |
 | Change the site address, base path or language order | `site.config.json` (Astro, the layout and `tools/i18n.ts` all read it). |
 
 ## Translations (Chinese, Japanese, Portuguese, Spanish, Arabic, Korean, Malay, Thai, German, Vietnamese, Italian, French, Hindi, Indonesian)
