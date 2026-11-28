@@ -27,6 +27,10 @@
   "en": "Language",
   "t": "언어"
  },
+ "8f26c6520d61": {
+  "en": "Loading",
+  "t": "불러오는 중"
+ },
  "9e3f4c60afcd": {
   "en": "No install button? Open this page in Chrome (⋮ → Open in Chrome), then ⋮ → Install app.",
   "t": "설치 버튼이 없나요? 이 페이지를 Chrome에서 열고(⋮ → Chrome에서 열기), ⋮ → 앱 설치."
@@ -38,6 +42,10 @@
  "b5608ea73b86": {
   "en": "Stats for nerds",
   "t": "전문가용 통계"
+ },
+ "b9cb8c5b1ef0": {
+  "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
+  "t": "잠깐만 기다려 주세요<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>"
  },
  "bbfa773e5a63": {
   "en": "Close",
