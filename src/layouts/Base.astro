@@ -5,9 +5,10 @@ import '../styles/site.css';
 import Gear from '../components/Gear.astro';
 import SettingsDialog from '../components/SettingsDialog.astro';
 import PhotoViewer from '../components/reusable/PhotoViewer.astro';
+import NavMenu from '../components/reusable/NavMenu.astro';
 import PixelLoader from '../components/reusable/PixelLoader.astro';
 import { LOADER } from '../lib/loader';
-import { BASE, NAV, REPO_URL, SITE_NAME, STORAGE_KEY, THEME_COLOR, url } from '../lib/site';
+import { BASE, NAV, REPO_URL, SITE_NAME, STORAGE_KEY, THEME_COLOR, isCurrent, url } from '../lib/site';
 
 interface Props {
   title: string;
@@ -42,14 +43,22 @@ const markdownTwin = Astro.url.pathname.endsWith('/') && !/\/404\/?$/.test(Astro
   <link rel="manifest" href={url('manifest.webmanifest')}>
   <link rel="apple-touch-icon" href={url('icons/apple-touch-icon.png')}>
   <script is:inline>
-    if ("serviceWorker" in navigator) addEventListener("load", function () {
+    // Registered once the page has loaded and the browser is idle, so installing the worker (which saves the home page
+    // and its files) never competes with the first page.
+    (function () {
+    if (!("serviceWorker" in navigator)) return;
+    addEventListener("load", function () {
+      (window.requestIdleCallback || function (f) { setTimeout(f, 1000); })(register, { timeout: 4000 });
+    });
+    function register() {
       // This page loaded before the worker existed on a first visit, so ask the worker to save it too.
       var b = document.documentElement.dataset.base || "", first = !navigator.serviceWorker.controller;
       navigator.serviceWorker.register(b + "/sw.js", { scope: b + "/" })
         .then(function () { return first && navigator.serviceWorker.ready; })
         .then(function (r) { if (r && r.active) r.active.postMessage({ type: "save-page", url: location.href }); })
         .catch(function () { /* no worker (private mode, old browser): the site works as before */ });
-    });
+    }
+    })();
   </script>
   <link rel="canonical" href={canonical}>
   <!-- For AI tools and crawlers: this page as Markdown, and the index of every page (both written by tools/llms.ts). -->
@@ -79,10 +88,9 @@ const markdownTwin = Astro.url.pathname.endsWith('/') && !/\/404\/?$/.test(Astro
     <header class="top">
       <a class="brand" href={url()} translate="no">{SITE_NAME}</a>
       <div class="top-end">
-        <nav aria-label="Main">
-          {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
-          <a href={REPO_URL} translate="no">GitHub</a>
-        </nav>
+        {NAV.length > 0 && (
+          <NavMenu class="site-nav" items={NAV.map((n) => ({ ...n, current: isCurrent(n.href, Astro.url.pathname) }))} />
+        )}
         <Gear />
       </div>
     </header>

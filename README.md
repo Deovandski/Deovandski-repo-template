@@ -35,6 +35,7 @@ The starting point for Deovandski's repositories, small or big. It carries the p
 | `npm run build` | Astro builds `dist/`, then every language goes into `_site/` |
 | `npm run preview` | Serves `_site/` at the base path, the way GitHub Pages does |
 | `npm run i18n -- status` | How much of each language is translated (`todo`, `apply`, `prune`, `rehash` too) |
+| `npm run perf` | What each page costs a visitor, against `perf-budget.json` |
 | `npm run init -- <repo-name>` | First step in a new repo |
 
 ## Layout
@@ -51,6 +52,7 @@ public/                files served as-is
 content/i18n/<lang>/   translations: meta.json, glossary.json, _shared.json, pages/
 tools/i18n.ts          translation build, status, todo, apply, prune, rehash, serve
 tools/prune-originals.ts  drops unused full-size picture copies after astro build (keeps the deploy small)
+tools/perf-budget.ts   what each page costs a visitor (npm run perf; budgets in perf-budget.json)
 tools/llms.ts          llms.txt, llms-full.txt, Markdown copies, sitemap.xml (runs last in the build)
 tools/init.ts          fills in the repo name in a new repo
 site.config.json       address, base path, language order

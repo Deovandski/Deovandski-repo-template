@@ -41,16 +41,40 @@ Anything shown or used in more than one place (a widget, game, gallery, text, na
 - **UI used twice** is a reusable component (see above); **content shown twice** comes from one collection entry or data file.
 - **When a copy can't be avoided** (CSS can't import TypeScript, so `--night` repeats `THEME_COLOR`), put a comment on both saying "change both", and say why in the PR.
 
+## Performance
+Every repo starts from this template, and whatever a page does at load, every visitor pays for, in all 15 languages.
+`npm run perf` (`tools/perf-budget.ts`) measures each built page against `perf-budget.json` (HTML, blocking CSS, JS at
+load, eager images); CI and the Website workflow write its table into the run's summary and warn when a page is over.
+Run it after `npm run build` and before opening a PR. The same rules as the Deovandski site's CLAUDE.md › Performance:
+- **Nothing heavy at load that a visitor hasn't opened.** A library only one part of a page needs (a map, confetti, a
+  chart) is loaded with `import()` when it opens, never with a top-level `import`.
+- **Games start when they're on screen.** A game's first round, its photos and its sounds wait for the first time its
+  root is visible (an `IntersectionObserver`). Never start one at page load.
+- **Nothing ticks for a hidden screen.** A timer or animation loop may keep its state, but it only writes to the page
+  while the element is on screen (`if (!root.offsetParent) return`). A `requestAnimationFrame` loop runs only while
+  something moves. Don't add scroll or resize listeners for layout that CSS can do (NavMenu switches at 640px in CSS).
+- **Pictures:** every `<img>` outside the first screen gets `loading="lazy"` (Astro's `<Image>` does it by default).
+  Copy an image with `document.createElement('img')`, setting `loading` before `src`; `cloneNode` downloads at once.
+- **Data:** more than a few KB of JSON doesn't go in an HTML attribute (it's copied into every language). Serve it from
+  `src/pages/*.json.ts` and fetch it when needed.
+- **Fonts:** a web font's faces each get a `unicode-range`, so a page only downloads the scripts it uses. The template
+  uses system fonts and downloads none.
+- **Shared pieces:** the loading screen, the offline worker, the photo viewer, the terminal screen and NavMenu are in
+  several of Deo's repos. A performance fix in one goes to the others too (say which in the PR).
+- **Raise a budget only on purpose,** in the same PR, saying why. A page over budget is a finding in review.
+
 ## Before every PR
 1. `npm run check`: TypeScript, `.astro` files and content schemas. Fix every error; don't silence one with `any` or `@ts-ignore` unless you say why in a comment.
 2. `npm run build`: Astro builds `dist/`, then `tools/i18n.ts` writes `_site/` with every language.
 3. `npm run preview` serves `_site/` at the base path, like GitHub Pages. Look at the changed pages in English and at least one translated language (Arabic for layout changes) at desktop (1280px) and phone (390px) widths.
+4. `npm run perf`: every page against its budget (see Performance). When the change touches pages, put the numbers in the PR.
 
 ## Where things go
 | You want to… | Do this |
 |---|---|
 | Add a page | A file in `src/pages/` (`about.astro` → `/about/`). Wrap it in `<Base title="…" description="…">`. Add it to `NAV` in `src/lib/site.ts` if it belongs in the menu. |
 | Add many similar pages (posts, chapters, lore entries) | A content collection: a folder in `src/content/`, its schema in `src/content.config.ts`, and a `[...slug].astro` page that lists or renders it (copy `notes`). The schema is the contract: `npm run check` fails on a file that doesn't match it. |
+| Change the header menu | The header menu is `NavMenu` (`src/components/reusable/NavMenu.astro`, from Deovandski/Deovandski, the standard for every site): a row of pills on wide screens, one drop-down button on phones. Its links are `NAV` in `src/lib/site.ts`; the page you're on is filled in (`isCurrent`), and a page that isn't in `NAV` shows "Menu". An empty `NAV` shows no menu at all. Theme it with the `--nav-*` variables on `.site-nav` in `site.css`. |
 | Change the header, footer or anything on every page | `src/layouts/Base.astro` or a component in `src/components/`. Never paste the header into a page. |
 | Link inside the site | `url('notes/')` from `src/lib/site.ts`, never a bare `/notes/` (the base path differs per repo, and `tools/i18n.ts` moves `url()` links into each language). |
 | Add a script | A `.ts` file in `src/scripts/`, imported from a `<script>` tag in a page or component. Text it shows comes from `t("key")` (see Translations). |

@@ -12,6 +12,7 @@
     "check": "astro check",
     "build": "astro build && node tools/prune-originals.ts && node tools/i18n.ts build && node tools/llms.ts && node tools/stats.ts",
     "preview": "node tools/i18n.ts serve",
+    "perf": "node tools/perf-budget.ts",
     "i18n": "node tools/i18n.ts",
     "init": "node tools/init.ts"
   },

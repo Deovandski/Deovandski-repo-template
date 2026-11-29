@@ -26,8 +26,18 @@ export function url(path = ''): string {
 /** The repository on GitHub, for "source" and "issues" links. */
 export const REPO_URL = 'https://github.com/Deovandski/REPO-NAME';
 
-/** Header links. Add a page by adding a file under src/pages/ and, if it belongs in the menu, a line here. */
+/** The header menu (NavMenu in Base.astro): a row of links on wide screens, a drop-down on phones. Add a page by adding
+ *  a file under src/pages/ and, if it belongs in the menu, a line here. An empty list shows no menu at all. */
 export const NAV: { href: string; label: string }[] = [
   { href: url('notes/'), label: 'Notes' },
   { href: url('#privacy'), label: 'Privacy' },
+  { href: REPO_URL, label: 'GitHub' },
 ];
+
+/** Is this menu link the page you're on? A link to a page matches that page and the pages under it (Notes is current
+ *  on /notes/first-note/); the home link only matches the home page. Links to a #section or another site never do. */
+export function isCurrent(href: string, pathname: string): boolean {
+  if (href.includes('#') || /^[a-z]+:/i.test(href)) return false;
+  const path = (p: string) => p.replace(/\/?$/, '/');
+  return path(href) === url() ? path(pathname) === url() : path(pathname).startsWith(path(href));
+}

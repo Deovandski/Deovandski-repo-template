@@ -46,7 +46,13 @@ code { font-size: .9em; background: var(--paper-2); padding: 1px 6px; border-rad
 .top { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; gap: 16px; }
 .brand { font-weight: 700; text-decoration: none; line-height: 1.2; white-space: nowrap; font-size: 17px; }
 .top-end { display: flex; align-items: center; gap: 18px; }
-.top nav { display: flex; gap: 22px; font-size: 15px; flex-wrap: wrap; justify-content: flex-end; }
+/* The header menu (NavMenu, CLAUDE.md "The header menu"): pills on wide screens, one drop-down button on phones.
+   Fixed size like the rest of the header chrome. The drop-down's background stays solid so the page can't show through. */
+.site-nav {
+  --nav-accent: var(--accent); --nav-on-accent: var(--night); --nav-text: var(--ink); --nav-muted: var(--ink-soft);
+  --nav-hover: color-mix(in srgb, var(--accent) 16%, transparent); --nav-surface: var(--paper); --nav-line: var(--rule);
+  font-size: 15px;
+}
 
 /* ---------- Hero (a dark panel; the black layer on top keeps text legible over any background image) ---------- */
 .hero {
@@ -111,6 +117,15 @@ html[lang^="zh"] body, html[lang="ja"] body, html[lang="ko"] body, html[lang="th
 
 /* ---------- Small screens ---------- */
 @media (max-width: 900px) { .hero { padding: 34px 22px 30px; } }
+/* Phones: logo, menu button and gear stay on one row (NavMenu switches to its drop-down at 640px). */
+@media (max-width: 640px) {
+  .top { gap: 10px; }
+  .top-end { min-width: 0; gap: 10px; }
+  .site-nav { min-width: 0; }
+  /* The menu sits at the end of the header (next to the gear), so its drop-down opens from the end edge and stays on
+     screen. NavMenu opens from the start edge, which suits a menu placed right after the logo (as on deovandski.com). */
+  .top .site-nav .navmenu__list { inset-inline-start: auto; inset-inline-end: 0; }
+}
 @media (max-width: 520px) {
   .wrap { padding: 0 14px; }
   .top-end { gap: 12px; }
