@@ -20,6 +20,7 @@
 //
 // Change VERSION to throw away everything saved and start over (do it whenever this file's rules change).
 // v2: pages and unhashed files are fetched with no-cache; only hashed _astro/ files are saved first.
+// (Saving each shared file once, #23, changed no rule, so it stays v2.)
 const VERSION = 'v2';
 const SCOPE = new URL(self.registration.scope);
 const PREFIX = `site${SCOPE.pathname}`;         // "site/REPO-NAME/": one name per site on a shared origin
@@ -47,6 +48,12 @@ function assetsOf(html, pageUrl) {
   return [...found];
 }
 
+/** Save the files not saved yet (best effort). Pages share their CSS and scripts, so each is fetched once, not once per
+ *  page. A file already saved is kept: hashed files never change, and the rest are refreshed when next used. */
+async function saveMissing(cache, hrefs) {
+  await Promise.allSettled(hrefs.map(async (f) => { if (!(await cache.match(f))) await cache.add(fresh(f)); }));
+}
+
 /** Fetch a page, save it and (best effort) the CSS and scripts it needs. */
 async function savePage(pageUrl) {
   const url = new URL(pageUrl);
@@ -56,14 +63,14 @@ async function savePage(pageUrl) {
   if (!res.ok || !(res.headers.get('content-type') || '').includes('text/html')) return;
   const html = await res.clone().text();
   await cache.put(pageKey(url), res);
-  await Promise.allSettled(assetsOf(html, url.href).map((f) => cache.add(fresh(f))));
+  await saveMissing(cache, assetsOf(html, url.href));
 }
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     await savePage(HOME).catch(() => {});
     const cache = await caches.open(CACHE);
-    await Promise.allSettled(EXTRA.map((f) => cache.add(fresh(f))));
+    await saveMissing(cache, EXTRA);
     await self.skipWaiting();
   })());
 });

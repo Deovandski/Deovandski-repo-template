@@ -8,8 +8,35 @@ Copy one into another repo as is.
 |---|---|---|
 | [PhotoViewer.astro](PhotoViewer.astro) | The one photo viewer (lightbox) for a page: every content picture, gallery button and link to an image file opens in it, with its caption and date; ‹ › between pictures. From Deovandski/Deovandski, with translatable words and dates in the page's language. | Every page (in `Base.astro`) |
 | [InstallApp.astro](InstallApp.astro) | An "Install app" button for an installable site (PWA): shown only when the browser can install it right now, otherwise a short line on how (open in Chrome on Android, Share → Add to Home Screen on iPhone), and "You’re using the installed app" inside the app. From Deovandski/Deovandski (Deovandski#292), unchanged. | Settings › App (#17) |
+| [NavMenu.astro](NavMenu.astro) | The site's main menu: a row of pill links on wide screens; on phones (640px and narrower) one button with the current page's name and ▾ that drops down every link (44px rows). A `<details>`, so it works without JavaScript; closes on Esc, a press outside, or following a link. From Deovandski/Deovandski (Deovandski#402), unchanged. | The header, every page (in `Base.astro`, from `NAV`; #23) |
 | [PixelLoader.astro](PixelLoader.astro) | A full-screen "one moment" cover while a page loads: a pixel-art sprite (drawn from shapes on a 32 × 32 grid at build time, no image file) under a speech bubble. Lifts once the page's scripts and fonts are ready. From Deovandski/Deovandski (Deovandski#337), unchanged. | Every page (first in `Base.astro`): Peeta, "Please wait a sec" (#21) |
 | [TerminalScreen.astro](TerminalScreen.astro) | An old-school computer terminal (green on black, amber headings, scan lines, blinking cursor) that types its text out one character at a time, fast. Click or any key shows it all; reduced motion shows it all at once. New here (nothing like it in the other repos). | Stats for nerds (`/debug/`, #19) |
+
+## NavMenu
+
+```astro
+---
+import NavMenu from './reusable/NavMenu.astro';
+---
+<NavMenu class="site-nav" items={[
+  { href: '/notes/', label: 'Notes', current: true },
+  { href: '/#privacy', label: 'Privacy' },
+]} />
+```
+
+| Prop | Default | |
+|---|---|---|
+| `items` | (required) | `[{ href, label, current? }]`. `current` marks the page you're on (`aria-current="page"`); on a phone its label is the button's text. |
+| `label` | `Main` | The menu's name for screen readers. |
+| `menu` | `Menu` | The button's text on a page that isn't in the menu. |
+| `class` | | Extra class (Base.astro uses `site-nav` to theme it). |
+
+Wide screens show the row; phones show one button that drops down the list. Each link is in the page twice, and the
+copy for the other screen size is `display: none`, so screen readers and Tab skip it. One `pointerdown` listener per
+menu, and no scroll or resize listeners: the 640px switch is CSS. It slides in unless reduced motion is on. Theming:
+`--nav-accent`, `--nav-on-accent`, `--nav-text`, `--nav-muted`, `--nav-hover`, `--nav-surface` (keep it solid),
+`--nav-line`, `--nav-font`. Here the drop-down opens from the menu's end edge (a rule in `site.css`), because the menu
+sits next to the gear; on deovandski.com it sits after the logo and opens from the start edge.
 
 ## PixelLoader
 
