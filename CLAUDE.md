@@ -52,7 +52,7 @@ Run it after `npm run build` and before opening a PR. The same rules as the Deov
   root is visible (an `IntersectionObserver`). Never start one at page load.
 - **Nothing ticks for a hidden screen.** A timer or animation loop may keep its state, but it only writes to the page
   while the element is on screen (`if (!root.offsetParent) return`). A `requestAnimationFrame` loop runs only while
-  something moves. Don't add scroll or resize listeners for layout that CSS can do (NavMenu switches at 640px in CSS).
+  something moves. Don't add scroll or resize listeners for layout: use CSS, or a `ResizeObserver` when something must be measured (NavMenu measures its links that way; it only runs when a size actually changes).
 - **Pictures:** every `<img>` outside the first screen gets `loading="lazy"` (Astro's `<Image>` does it by default).
   Copy an image with `document.createElement('img')`, setting `loading` before `src`; `cloneNode` downloads at once.
 - **Data:** more than a few KB of JSON doesn't go in an HTML attribute (it's copied into every language). Serve it from
@@ -74,7 +74,7 @@ Run it after `npm run build` and before opening a PR. The same rules as the Deov
 |---|---|
 | Add a page | A file in `src/pages/` (`about.astro` → `/about/`). Wrap it in `<Base title="…" description="…">`. Add it to `NAV` in `src/lib/site.ts` if it belongs in the menu. |
 | Add many similar pages (posts, chapters, lore entries) | A content collection: a folder in `src/content/`, its schema in `src/content.config.ts`, and a `[...slug].astro` page that lists or renders it (copy `notes`). The schema is the contract: `npm run check` fails on a file that doesn't match it. |
-| Change the header menu | The header menu is `NavMenu` (`src/components/reusable/NavMenu.astro`, from Deovandski/Deovandski, the standard for every site): a row of pills on wide screens, one drop-down button on phones. Its links are `NAV` in `src/lib/site.ts`; the page you're on is filled in (`isCurrent`), and a page that isn't in `NAV` shows "Menu". An empty `NAV` shows no menu at all. Theme it with the `--nav-*` variables on `.site-nav` in `site.css`. |
+| Change the header menu | The header menu is `NavMenu` (`src/components/reusable/NavMenu.astro`, from Deovandski/Deovandski, the standard for every site): a row of pills while the links fit, one drop-down button when they don't. It measures itself (no fixed breakpoint), so a narrow window, a long language or one link too many switches it, and it never wraps onto a second row; without JavaScript, 640px and narrower get the drop-down. Give it the room it may use (`flex: 1 1 0; min-width: 0` on `.site-nav`, already in `site.css`). Its links are `NAV` in `src/lib/site.ts`; the page you're on is filled in (`isCurrent`), and a page that isn't in `NAV` shows "Menu". An empty `NAV` shows no menu at all. Theme it with the `--nav-*` variables on `.site-nav` in `site.css`. |
 | Change the header, footer or anything on every page | `src/layouts/Base.astro` or a component in `src/components/`. Never paste the header into a page. |
 | Link inside the site | `url('notes/')` from `src/lib/site.ts`, never a bare `/notes/` (the base path differs per repo, and `tools/i18n.ts` moves `url()` links into each language). |
 | Add a script | A `.ts` file in `src/scripts/`, imported from a `<script>` tag in a page or component. Text it shows comes from `t("key")` (see Translations). |
