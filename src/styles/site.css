@@ -23,9 +23,13 @@
   --install-accent: var(--accent);
   --install-ink: var(--night);
   --install-muted: var(--ink-soft);
+  /* And the Share this page button under it (src/components/reusable/SharePage.astro), an outline button whose text
+     is the accent: a darker teal on the light background, where --accent is too pale to read (1.7:1). */
+  --share-accent: #0b6d73;
+  --share-muted: var(--ink-soft);
 }
 @media (prefers-color-scheme: dark) {
-  :root { --paper: #0e1214; --paper-2: #161c1f; --rule: #2a3236; --ink: #e7eded; --ink-soft: #9fabb0; }
+  :root { --paper: #0e1214; --paper-2: #161c1f; --rule: #2a3236; --ink: #e7eded; --ink-soft: #9fabb0; --share-accent: var(--accent); }
 }
 
 * { box-sizing: border-box; }
@@ -102,7 +106,8 @@ footer p { margin: 4px 0; max-width: 52rem; }
 .site-settings input[type="range"] { accent-color: var(--accent-2); width: 9rem; }
 .site-settings .setting-link { margin: 0; padding: 6px 0 12px; border-bottom: 1px solid var(--rule); font-size: 14px; text-align: end; }
 .site-settings .setting-app { align-items: flex-start; }
-.site-settings .setting-app .install-app { justify-items: end; text-align: end; max-width: 78%; }
+.site-settings .setting-app .settings-app { display: grid; gap: 12px; justify-items: end; text-align: end; max-width: 78%; }
+.site-settings .setting-app .install-app, .site-settings .setting-app .share-page { justify-items: end; }
 .site-settings .setting-debug { border-bottom: 0; }
 /* The DEBUG button looks like the terminal it opens (src/pages/debug.astro): black, green, monospace. */
 .site-settings .debug-btn { font: 700 14px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .12em; padding: 9px 16px; border-radius: 8px; background: #000; color: #39ff14; text-decoration: none; text-shadow: 0 0 6px rgba(57, 255, 20, .6); border: 1px solid #1f6f12; }
