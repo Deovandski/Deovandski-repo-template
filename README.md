@@ -1,5 +1,7 @@
 # Deovandski-repo-template
 
+![Pixel-art emperor on a throne in a palace hall, between two glowing circuit-board vases labelled REPO-TEMPLATE, whose branches lead to Deovandski, #HusbandOutWorld, Sinoi, Vraki and vraki-windows](assets/deovandski-repo-template-banner.jpg)
+
 The starting point for Deovandski's repositories, small or big. It carries the patterns the other repos settled on ([HusbandOutWorld](https://github.com/Deovandski/HusbandOutWorld), [Deovandski](https://github.com/Deovandski/Deovandski), [vraki-windows](https://github.com/Deovandski/vraki-windows)):
 
 - **Astro + TypeScript.** One page to start; more pages and Markdown content collections when the repo grows, with no change of stack. Why this stack: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -20,7 +22,7 @@ The starting point for Deovandski's repositories, small or big. It carries the p
    npm run init -- your-repo --name "Your Project"
    ```
    For a custom domain or a `<user>.github.io` repo, also set `"base": ""` in `site.config.json`.
-3. Rewrite `src/pages/index.astro` with the project's content. Keep or delete the `notes` collection (`src/content/notes/`, `src/pages/notes/`). Fill in the `_(…)_` parts of AI-DISCLOSURE.md and the top of CLAUDE.md. In LICENSE, keep only the "Not covered" items that apply.
+3. Rewrite `src/pages/index.astro` with the project's content. Keep or delete the `notes` collection (`src/content/notes/`, `src/pages/notes/`). Fill in the `_(…)_` parts of AI-DISCLOSURE.md and the top of CLAUDE.md. Replace the banner at the top of this README (`assets/`) with the project's own, or delete it. In LICENSE, keep only the "Not covered" items that apply.
 4. `npm run check` and `npm run build`, then translate: `npm run i18n -- status` and follow "Translations" in CLAUDE.md (or ask Claude to "translate the site").
 5. Turn on Pages: **Settings › Pages › Source = GitHub Actions**, then run the Website workflow.
    Then get it on Google: verify the site in [Google Search Console](https://search.google.com/search-console) (put Google's `google….html` file in `public/` unchanged and **never remove it**, or use a DNS record for a custom domain), press Verify after the deploy, and submit `https://<address>/sitemap.xml` there and in [Bing Webmaster Tools](https://www.bing.com/webmasters). The steps are in [docs/GOOGLE-SEARCH-CONSOLE.md](docs/GOOGLE-SEARCH-CONSOLE.md). New sites usually aren't indexed, and search-based AI assistants only see indexed pages. A project site (under `/<repo>/`) can't point to its sitemap from a `robots.txt`, so this step is the only way they find it.
@@ -49,6 +51,7 @@ src/scripts/           browser TypeScript (settings.ts, i18n.ts)
 src/styles/site.css    styles (font sizes scale with Settings › Text size)
 src/lib/site.ts        url(), the menu, the repo link
 public/                files served as-is
+assets/                images used by this README (the banner); not part of the website
 content/i18n/<lang>/   translations: meta.json, glossary.json, _shared.json, pages/
 tools/i18n.ts          translation build, status, todo, apply, prune, rehash, serve
 tools/prune-originals.ts  drops unused full-size picture copies after astro build (keeps the deploy small)
