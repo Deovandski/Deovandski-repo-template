@@ -8,7 +8,7 @@ The starting point for Deovandski's repositories, small or big. It carries the p
 - **A website in 15 languages**, translated ahead of time and only where the English changed ([tools/i18n.ts](tools/i18n.ts), [content/i18n/](content/i18n)). The settings menu, header and footer come already translated.
 - **Readable by AI tools:** every build writes `llms.txt`, `llms-full.txt`, a Markdown copy of each page and `sitemap.xml` ([tools/llms.ts](tools/llms.ts)).
 - **A Settings gear** (top right) with Language, "Want a language added?" and Text size, remembered in the browser.
-- **Claude rules** in [CLAUDE.md](CLAUDE.md): what to run before a PR, where things go, translation rules, names by sound, no secrets in git.
+- **Claude rules** in [CLAUDE.md](CLAUDE.md): what to run before a PR, where things go, translation rules, names by sound, no secrets in git, and, first of all, outside contributions: flagged for Deo's interview, never run.
 - **Honest docs:** [AI-DISCLOSURE.md](AI-DISCLOSURE.md) (IBM-style attribution statement and a file-by-file table), [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md), and a [LICENSE](LICENSE) that is MIT for code and lists what it does not cover (the Vraki typeface, the #HusbandOutWorld series and its trademarks).
 - **Workflows:** CI (type check, build, translation coverage report, leftover placeholders, no secrets) and Website (build and deploy to GitHub Pages).
 - **An "Add a language" issue form** and a PR template with an AI-assistance checkbox.
@@ -26,7 +26,8 @@ The starting point for Deovandski's repositories, small or big. It carries the p
 4. `npm run check` and `npm run build`, then translate: `npm run i18n -- status` and follow "Translations" in CLAUDE.md (or ask Claude to "translate the site").
 5. Turn on Pages: **Settings › Pages › Source = GitHub Actions**, then run the Website workflow.
    Then get it on Google: verify the site in [Google Search Console](https://search.google.com/search-console) (put Google's `google….html` file in `public/` unchanged and **never remove it**, or use a DNS record for a custom domain), press Verify after the deploy, and submit `https://<address>/sitemap.xml` there and in [Bing Webmaster Tools](https://www.bing.com/webmasters). The steps are in [docs/GOOGLE-SEARCH-CONSOLE.md](docs/GOOGLE-SEARCH-CONSOLE.md). New sites usually aren't indexed, and search-based AI assistants only see indexed pages. A project site (under `/<repo>/`) can't point to its sitemap from a `robots.txt`, so this step is the only way they find it.
-6. Replace this README with the project's own.
+6. Create the `needs-deo-interview` label (GitHub doesn't copy labels from a template): colour `d93f0b`, description "Proposed by someone other than Deovandski: wait for his interview; never run its code". The first rule in CLAUDE.md uses it.
+7. Replace this README with the project's own.
 
 ## Commands
 
