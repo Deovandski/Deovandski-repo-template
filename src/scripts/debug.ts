@@ -51,13 +51,25 @@ const bar = (pct: number, width = 12): string => {
   return `[${'█'.repeat(full)}${'░'.repeat(width - full)}]`;
 };
 
+/** An address this page may link to: one on this site, or an https one. Anything else (javascript:, data:, plain
+ *  http) comes back null and is shown as text. stats.json is our own build's file, but it is still data. */
+function safeLink(href: string): string | null {
+  try {
+    const u = new URL(href, location.href);
+    return u.origin === location.origin || u.protocol === 'https:' ? u.href : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Put text (or a link) in a value. */
 function set(key: string, text: string, href?: string | null): void {
   const el = term?.querySelector<HTMLElement>(`[data-v="${key}"]`);
   if (!el) return;
-  if (href) {
+  const link = href ? safeLink(href) : null;
+  if (link) {
     const a = document.createElement('a');
-    a.href = href;
+    a.href = link;
     a.rel = 'noopener';
     a.textContent = text;
     el.replaceChildren(a);
