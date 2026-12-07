@@ -51,6 +51,25 @@ Anything shown or used in more than one place (a widget, game, gallery, text, na
 - **UI used twice** is a reusable component (see above); **content shown twice** comes from one collection entry or data file.
 - **When a copy can't be avoided** (CSS can't import TypeScript, so `--night` repeats `THEME_COLOR`), put a comment on both saying "change both", and say why in the PR.
 
+## Merge-friendly PRs
+Many PRs are open at once and merge in any order, so build every repo to keep them off each other's lines. This comes from sinoi-the-fisherman, where nearly every merge left the other open PRs conflicted (Deo, 2026-12-07, sinoi-the-fisherman#407: "add this information into the template repo so that future projects avoid having so many merge conflicts").
+- **Generated files that are committed are sorted by a stable key, never by where things come from.**
+  - Grouped by source file, two PRs that touch the same screen add lines in the same spot. Sorted by the text or a hash of it, new entries land in scattered places.
+  - The template's translation stores already work this way: `content/i18n/<lang>/` is split per page and sorted by hash (`sortKeys` in `tools/i18n.ts`). Keep it so.
+  - Leave "used in" lists and line numbers out of per-language copies; if a list of uses is needed, keep it in one place only.
+- **The same input gives the same file, byte for byte.**
+  - Generated binaries (cut fonts, sprite sheets, icons) carry no build date: in fontTools set `recalcTimestamp = False` and a fixed `head.modified`; in other tools, turn off timestamps and metadata.
+  - Run a generator twice and compare checksums before committing what it writes.
+  - A font cut to "exactly the characters used" changes with every new sentence. Cut it to a fixed set of each script's common characters plus whatever else is used, so it seldom changes. Weigh that against its size and say so in the PR.
+- **One line per thought in data and note files.**
+  - A long description in JSON is a list of sentences, one per line, and a settings object is one key per line.
+  - Add your line where it belongs, not onto the end of someone else's.
+- **Logs and lists that only grow get one file per entry,** like an ideas log with one file per issue, read back in order by a script. Where a shared table has to stay, a new row goes in its sorted place (date, name), not at the end.
+- **New tests go in their own function or file,** not at the end of a shared one.
+- **No hand-bumped counters in feature PRs.** Work out version numbers in the build (count merges, as sinoi-the-fisherman's `tools/version.py` does).
+  - Where a counter must stay in the repo (a save-format version), two PRs that change it both take the next number, and whoever merges second rebases and takes the one after.
+- **When a PR has to touch a hot file anyway** (rename, reformat, re-sort), make it its own small PR. Say in it which open PRs will need one rebase.
+
 ## Performance
 Every repo starts from this template, and whatever a page does at load, every visitor pays for, in all 15 languages.
 `npm run perf` (`tools/perf-budget.ts`) measures each built page against `perf-budget.json` (HTML, blocking CSS, JS at
