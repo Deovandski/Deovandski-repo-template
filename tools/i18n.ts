@@ -5,7 +5,7 @@
 //
 // How it works
 // - Each built page is split into segments: every element that holds text directly (a paragraph, heading, list
-//   item, button, label, option, caption, ...) plus a few attributes (alt, title, aria-label, placeholder) and the
+//   item, button, label, option, caption, ...) plus a few attributes (alt, title, aria-label, placeholder, and the photo viewer's data-alt and data-date-label) and the
 //   page description. Each segment is keyed by a short hash of its English HTML.
 // - A segment's translation is looked up by that hash. A segment with no translation stays in English, marked
 //   lang="en", so a half-translated language still works.
@@ -57,7 +57,8 @@ const BASE = (CONFIG.base || '').replace(/\/$/, '');            // "/REPO-NAME" 
 const SITE_URL = CONFIG.site.replace(/\/$/, '') + BASE;           // "https://deovandski.github.io/REPO-NAME"
 
 const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'SVG', 'NOSCRIPT', 'TEMPLATE', 'CODE', 'PRE', 'TEXTAREA']);
-const ATTRS = ['alt', 'title', 'aria-label', 'placeholder'];
+// data-alt and data-date-label: a gallery button's caption in the photo viewer (Deovandski/Deovandski#577).
+const ATTRS = ['alt', 'title', 'aria-label', 'placeholder', 'data-alt', 'data-date-label'];
 const SHARED_SELECTOR = 'header, footer, dialog, #ui-strings, .i18n-shared';
 const SHARED_MIN_PAGES = 5;
 export const INDEX_COVERAGE = 0.9;  // a language is offered (auto-select, hreflang) once this much of a page is translated
