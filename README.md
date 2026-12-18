@@ -13,6 +13,8 @@ The starting point for Deovandski's repositories, small or big. It carries the p
 - **Workflows:** CI (type check, build, translation coverage report, leftover placeholders, no secrets) and Website (build and deploy to GitHub Pages).
 - **An "Add a language" issue form** and a PR template with an AI-assistance checkbox.
 
+**Only want one script, not the whole template?** [Deo-Scripts](https://github.com/Deovandski/Deo-Scripts) has standalone versions of several of these tools, each with its own README, that work on any built static site: [New-LlmsTxt](https://github.com/Deovandski/Deo-Scripts/tree/main/Python/New-LlmsTxt) (`llms.txt`, the Markdown copies and the sitemap), [Add-WebAppInstall](https://github.com/Deovandski/Deo-Scripts/tree/main/Python/Add-WebAppInstall) (the installable app and offline worker), [Remove-UnusedBuildImages](https://github.com/Deovandski/Deo-Scripts/tree/main/Python/Remove-UnusedBuildImages) (like `tools/prune-originals.ts`), [Measure-PageWeight](https://github.com/Deovandski/Deo-Scripts/tree/main/Python/Measure-PageWeight) (like `npm run perf`) and more.
+
 ## Starting a new repo
 
 1. On GitHub, **Use this template › Create a new repository**.
