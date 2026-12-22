@@ -1,7 +1,23 @@
 {
+ "00b7051632fd": {
+  "en": "Share this page",
+  "t": "分享此页面"
+ },
+ "09972524c11e": {
+  "en": "Previous photo",
+  "t": "上一张照片"
+ },
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "你正在使用已安装的应用。"
+ },
+ "1e50990fb8a1": {
+  "en": "Link copied. Paste it anywhere.",
+  "t": "链接已复制，可以粘贴到任何地方。"
+ },
+ "25fffd674442": {
+  "en": "Pressed. This sentence came from the page, so it is translated too.",
+  "t": "已按下。这句话来自页面，所以它也会被翻译。"
  },
  "26e57c67a024": {
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">MIT license</a>.",
@@ -47,9 +63,17 @@
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/REPO-NAME/#privacy\">Privacy</a>.",
   "t": "本站在 AI 协助下根据作者的原作制作：<a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">AI 说明</a>。<a href=\"/REPO-NAME/#privacy\">隐私</a>。"
  },
+ "ab9773fcf6b2": {
+  "en": "Project name",
+  "t": "项目名称"
+ },
  "b5608ea73b86": {
   "en": "Stats for nerds",
   "t": "详细统计信息"
+ },
+ "b7ac1c49db50": {
+  "en": "Enlarge",
+  "t": "放大"
  },
  "b9cb8c5b1ef0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -63,6 +87,10 @@
   "en": "Installed! Open it from your home screen or app list.",
   "t": "已安装！从主屏幕或应用列表中打开它。"
  },
+ "bf218730a9e9": {
+  "en": "Couldn’t share it here. The address is {url}",
+  "t": "这里无法分享。地址是 {url}"
+ },
  "c7f73bb54d92": {
   "en": "Settings",
   "t": "设置"
@@ -74,6 +102,10 @@
  "cf01481f626d": {
   "en": "Privacy",
   "t": "隐私"
+ },
+ "d01d900383e4": {
+  "en": "Photo",
+  "t": "照片"
  },
  "d36880a182c5": {
   "en": "Want a language added?",
@@ -90,5 +122,9 @@
  "fc4a695f02a8": {
   "en": "App",
   "t": "应用"
+ },
+ "fe6687820101": {
+  "en": "Next photo",
+  "t": "下一张照片"
  }
 }
