@@ -9,6 +9,9 @@ export const site = config;
 export const SITE_NAME = 'Project name';
 /** One or two sentences: the home page's description for search engines and link previews, and the app's. */
 export const SITE_DESCRIPTION = 'One or two sentences about the project, for search engines and link previews.';
+/** What a shared link shows (LinkedIn, WhatsApp, Discord…): a 1200 × 630 picture in public/, made from
+ *  tools/link-preview.html, and its description. The template's is a placeholder: replace both. */
+export const LINK_PREVIEW = { src: 'link-preview.jpg', alt: SITE_NAME };
 /** Browser bar and app colour: the icon's background. CSS can't import this, so --night in site.css repeats it. */
 export const THEME_COLOR = '#07090a';
 /** localStorage key for Settings. Base.astro puts it on <html data-store>, where its inline script and
