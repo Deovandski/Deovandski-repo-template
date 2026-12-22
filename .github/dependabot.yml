@@ -35,9 +35,5 @@ updates:
       # Its major version is the Node version it describes, so it moves only when "engines" and the workflows do.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
-      # Astro's type checker (@astrojs/check) supports TypeScript 5 and 6 only, so npm ci fails with 7 (#56). Delete this
-      # entry once `npm view @astrojs/check peerDependencies` lists 7.
-      - dependency-name: "typescript"
-        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "Packages"
