@@ -1,7 +1,23 @@
 {
+ "00b7051632fd": {
+  "en": "Share this page",
+  "t": "แชร์หน้านี้"
+ },
+ "09972524c11e": {
+  "en": "Previous photo",
+  "t": "รูปก่อนหน้า"
+ },
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "คุณกำลังใช้แอปที่ติดตั้งแล้ว"
+ },
+ "1e50990fb8a1": {
+  "en": "Link copied. Paste it anywhere.",
+  "t": "คัดลอกลิงก์แล้ว วางได้ทุกที่"
+ },
+ "25fffd674442": {
+  "en": "Pressed. This sentence came from the page, so it is translated too.",
+  "t": "กดแล้ว ประโยคนี้มาจากหน้าเว็บ จึงถูกแปลด้วย"
  },
  "26e57c67a024": {
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">MIT license</a>.",
@@ -47,9 +63,17 @@
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/REPO-NAME/#privacy\">Privacy</a>.",
   "t": "สร้างขึ้นด้วยความช่วยเหลือของ AI จากผลงานต้นฉบับของผู้เขียน: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">การเปิดเผยการใช้ AI</a> <a href=\"/REPO-NAME/#privacy\">ความเป็นส่วนตัว</a>"
  },
+ "ab9773fcf6b2": {
+  "en": "Project name",
+  "t": "ชื่อโปรเจกต์"
+ },
  "b5608ea73b86": {
   "en": "Stats for nerds",
   "t": "สถิติสำหรับคนเนิร์ด"
+ },
+ "b7ac1c49db50": {
+  "en": "Enlarge",
+  "t": "ขยาย"
  },
  "b9cb8c5b1ef0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -63,6 +87,10 @@
   "en": "Installed! Open it from your home screen or app list.",
   "t": "ติดตั้งแล้ว! เปิดได้จากหน้าจอโฮมหรือรายการแอป"
  },
+ "bf218730a9e9": {
+  "en": "Couldn’t share it here. The address is {url}",
+  "t": "แชร์จากที่นี่ไม่ได้ ที่อยู่คือ {url}"
+ },
  "c7f73bb54d92": {
   "en": "Settings",
   "t": "การตั้งค่า"
@@ -74,6 +102,10 @@
  "cf01481f626d": {
   "en": "Privacy",
   "t": "ความเป็นส่วนตัว"
+ },
+ "d01d900383e4": {
+  "en": "Photo",
+  "t": "รูปภาพ"
  },
  "d36880a182c5": {
   "en": "Want a language added?",
@@ -90,5 +122,9 @@
  "fc4a695f02a8": {
   "en": "App",
   "t": "แอป"
+ },
+ "fe6687820101": {
+  "en": "Next photo",
+  "t": "รูปถัดไป"
  }
 }

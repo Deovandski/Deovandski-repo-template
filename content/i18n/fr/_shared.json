@@ -1,7 +1,23 @@
 {
+ "00b7051632fd": {
+  "en": "Share this page",
+  "t": "Partager cette page"
+ },
+ "09972524c11e": {
+  "en": "Previous photo",
+  "t": "Photo précédente"
+ },
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "Tu utilises l’application installée."
+ },
+ "1e50990fb8a1": {
+  "en": "Link copied. Paste it anywhere.",
+  "t": "Lien copié. Collez-le où vous voulez."
+ },
+ "25fffd674442": {
+  "en": "Pressed. This sentence came from the page, so it is translated too.",
+  "t": "C’est fait. Cette phrase vient de la page, elle est donc traduite elle aussi."
  },
  "26e57c67a024": {
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">MIT license</a>.",
@@ -47,9 +63,17 @@
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/REPO-NAME/#privacy\">Privacy</a>.",
   "t": "Réalisé avec l'aide de l'IA à partir des originaux de l'auteur : <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">déclaration sur l'IA</a>. <a href=\"/REPO-NAME/#privacy\">Confidentialité</a>."
  },
+ "ab9773fcf6b2": {
+  "en": "Project name",
+  "t": "Nom du projet"
+ },
  "b5608ea73b86": {
   "en": "Stats for nerds",
   "t": "Statistiques pour les geeks"
+ },
+ "b7ac1c49db50": {
+  "en": "Enlarge",
+  "t": "Agrandir"
  },
  "b9cb8c5b1ef0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -63,6 +87,10 @@
   "en": "Installed! Open it from your home screen or app list.",
   "t": "Installée ! Ouvre-la depuis l’écran d’accueil ou la liste des applications."
  },
+ "bf218730a9e9": {
+  "en": "Couldn’t share it here. The address is {url}",
+  "t": "Impossible de partager ici. L’adresse est {url}"
+ },
  "c7f73bb54d92": {
   "en": "Settings",
   "t": "Paramètres"
@@ -74,6 +102,10 @@
  "cf01481f626d": {
   "en": "Privacy",
   "t": "Confidentialité"
+ },
+ "d01d900383e4": {
+  "en": "Photo",
+  "t": "Photo"
  },
  "d36880a182c5": {
   "en": "Want a language added?",
@@ -90,5 +122,9 @@
  "fc4a695f02a8": {
   "en": "App",
   "t": "App"
+ },
+ "fe6687820101": {
+  "en": "Next photo",
+  "t": "Photo suivante"
  }
 }

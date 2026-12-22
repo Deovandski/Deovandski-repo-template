@@ -1,7 +1,23 @@
 {
+ "00b7051632fd": {
+  "en": "Share this page",
+  "t": "このページを共有"
+ },
+ "09972524c11e": {
+  "en": "Previous photo",
+  "t": "前の写真"
+ },
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "インストール済みのアプリで見ています。"
+ },
+ "1e50990fb8a1": {
+  "en": "Link copied. Paste it anywhere.",
+  "t": "リンクをコピーしました。どこにでも貼り付けられます。"
+ },
+ "25fffd674442": {
+  "en": "Pressed. This sentence came from the page, so it is translated too.",
+  "t": "押されました。この文はページから来たものなので、これも翻訳されます。"
  },
  "26e57c67a024": {
   "en": "Made by <a href=\"https://github.com/Deovandski\">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/LICENSE\">MIT license</a>.",
@@ -47,9 +63,17 @@
   "en": "Built with AI assistance from the author's originals: <a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">AI disclosure</a>. <a href=\"/REPO-NAME/#privacy\">Privacy</a>.",
   "t": "作者のオリジナルをもとに AI の支援で作られています：<a href=\"https://github.com/Deovandski/REPO-NAME/blob/main/AI-DISCLOSURE.md\">AI に関する開示</a>。<a href=\"/REPO-NAME/#privacy\">プライバシー</a>。"
  },
+ "ab9773fcf6b2": {
+  "en": "Project name",
+  "t": "プロジェクト名"
+ },
  "b5608ea73b86": {
   "en": "Stats for nerds",
   "t": "詳細統計情報"
+ },
+ "b7ac1c49db50": {
+  "en": "Enlarge",
+  "t": "拡大"
  },
  "b9cb8c5b1ef0": {
   "en": "Please wait a sec<span class=\"pixel-loader__dots\" aria-hidden=\"true\" data-astro-cid-hhoghhnw=\"\"><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i><i data-astro-cid-hhoghhnw=\"\">.</i></span>",
@@ -63,6 +87,10 @@
   "en": "Installed! Open it from your home screen or app list.",
   "t": "インストールしました！ ホーム画面かアプリ一覧から開いてください。"
  },
+ "bf218730a9e9": {
+  "en": "Couldn’t share it here. The address is {url}",
+  "t": "ここでは共有できませんでした。アドレスは {url} です"
+ },
  "c7f73bb54d92": {
   "en": "Settings",
   "t": "設定"
@@ -74,6 +102,10 @@
  "cf01481f626d": {
   "en": "Privacy",
   "t": "プライバシー"
+ },
+ "d01d900383e4": {
+  "en": "Photo",
+  "t": "写真"
  },
  "d36880a182c5": {
   "en": "Want a language added?",
@@ -90,5 +122,9 @@
  "fc4a695f02a8": {
   "en": "App",
   "t": "アプリ"
+ },
+ "fe6687820101": {
+  "en": "Next photo",
+  "t": "次の写真"
  }
 }
