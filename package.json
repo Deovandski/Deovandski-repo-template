@@ -14,7 +14,8 @@
     "preview": "node tools/i18n.ts serve",
     "perf": "node tools/perf-budget.ts",
     "i18n": "node tools/i18n.ts",
-    "init": "node tools/init.ts"
+    "init": "node tools/init.ts",
+    "photos:strip-gps": "node tools/strip-gps.ts"
   },
   "dependencies": {
     "astro": "^7.4.12"
