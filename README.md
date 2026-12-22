@@ -41,6 +41,7 @@ The starting point for Deovandski's repositories, small or big. It carries the p
 | `npm run preview` | Serves `_site/` at the base path, the way GitHub Pages does |
 | `npm run i18n -- status` | How much of each language is translated (`todo`, `apply`, `prune`, `rehash` too) |
 | `npm run perf` | What each page costs a visitor, against `perf-budget.json` |
+| `npm run photos:strip-gps` | Takes the location out of every picture; run it before committing a photo (`-- --check` only looks) |
 | `npm run init -- <repo-name>` | First step in a new repo |
 | `node tools/godot.ts` | Only for a repo with a Godot game: downloads Godot into `~/godot`, checked against the SHA-512 in `tools/godot.sha512` (`--templates web`, `--pin <version>`) |
 
@@ -61,6 +62,7 @@ tools/i18n.ts          translation build, status, todo, apply, prune, rehash, se
 tools/prune-originals.ts  drops unused full-size picture copies after astro build (keeps the deploy small)
 tools/perf-budget.ts   what each page costs a visitor (npm run perf; budgets in perf-budget.json)
 tools/llms.ts          llms.txt, llms-full.txt, Markdown copies, sitemap.xml (runs last in the build)
+tools/strip-gps.ts     takes the location out of every picture, and checks none is left (npm run photos:strip-gps)
 tools/init.ts          fills in the repo name in a new repo
 tools/godot.ts         only for a repo with a Godot game: downloads Godot, checked against tools/godot.sha512
 site.config.json       address, base path, language order
