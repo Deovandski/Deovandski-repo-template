@@ -22,7 +22,7 @@ import NavMenu from './reusable/NavMenu.astro';
 ---
 <NavMenu class="site-nav" items={[
   { href: '/notes/', label: 'Notes', current: true },
-  { href: '/#privacy', label: 'Privacy' },
+  { href: '/privacy/', label: 'Privacy' },
 ]} />
 ```
 

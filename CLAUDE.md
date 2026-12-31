@@ -21,7 +21,7 @@ Deovandski, 2026-12-06: "on the original repo owned by Deovandski, any changes p
 - **No secrets in git:** no `.env`, keys, certificates or store identities (`.gitignore` and CI cover the usual ones).
 - **The Vraki typeface** (if this repo includes it) is not MIT and must not be altered. Copy it unaltered from HusbandOutWorld's `Logo and Font` into `public/fonts/` with its `LICENSE.md`. Text shown in it is English letters: mark it `translate="no"`.
 - **Keep the disclosure honest.** When AI does a new kind of work, add a row to AI-DISCLOSURE.md. Commits Claude contributes to carry `Co-Authored-By: Claude`.
-- **Privacy:** anything the site stores or sends must be listed in PRIVACY.md and in the site's Privacy section.
+- **Privacy:** anything the site stores or sends must be listed in PRIVACY.md, which is also the site's `/privacy/` page, and what the browser keeps in `src/lib/saves.ts`.
 - **Plain English** in docs, commits and PRs: short sentences, no jargon the author didn't use first.
 
 ## Rules for each subject
@@ -67,15 +67,17 @@ Many PRs are open at once and merge in any order, so build every repo to keep th
 
 ## Before every PR
 1. `npm run check`: TypeScript, `.astro` files and content schemas. Fix every error; don't silence one with `any` or `@ts-ignore` unless you say why in a comment.
-2. `npm run build`: Astro builds `dist/`, then `tools/i18n.ts` writes `_site/` with every language.
-3. `npm run preview` serves `_site/` at the base path, like GitHub Pages. Look at the changed pages in English and at least one translated language (Arabic for layout changes) at desktop (1280px) and phone (390px) widths.
-4. `npm run perf`: every page against its budget (see [performance.md](.claude/rules/performance.md)). When the change touches pages, put the numbers in the PR.
+2. `npm test` (`tools/test-*.ts`), and `npm run format`, which lays out the TypeScript the same way in every file, so two PRs never argue about it.
+3. `npm run build`: Astro builds `dist/`, then `tools/i18n.ts` writes `_site/` with every language.
+4. `npm run preview` serves `_site/` at the base path, like GitHub Pages. Look at the changed pages in English and at least one translated language (Arabic for layout changes) at desktop (1280px) and phone (390px) widths.
+5. `npm run perf`: every page against its budget (see [performance.md](.claude/rules/performance.md)). When the change touches pages, put the numbers in the PR.
 
 ## Where things go
 | You want to… | Do this |
 |---|---|
 | Add a page | A file in `src/pages/` (`about.astro` → `/about/`). Wrap it in `<Base title="…" description="…">`. Add it to `NAV` in `src/lib/site.ts` if it belongs in the menu. |
 | Add many similar pages (posts, chapters, lore entries) | A content collection: a folder in `src/content/`, its schema in `src/content.config.ts`, and a `[...slug].astro` page that lists or renders it (copy `notes`). The schema is the contract: `npm run check` fails on a file that doesn't match it. |
+| Bring in a fix from the template | `npm run template:diff` lists the shared files that are behind the template, were changed here or are missing. `-- <file>` shows one, `-- --take <file>` takes it. A fix to a shared file here belongs in the template too: say so in the PR. |
 | Change the header, footer or anything on every page | `src/layouts/Base.astro` or a component in `src/components/`. Never paste the header into a page. |
 | Link inside the site | `url('notes/')` from `src/lib/site.ts`, never a bare `/notes/` (the base path differs per repo, and `tools/i18n.ts` moves `url()` links into each language). |
 | Add a script | A `.ts` file in `src/scripts/`, imported from a `<script>` tag in a page or component. Text it shows comes from `t("key")` (see [translations.md](.claude/rules/translations.md)). |

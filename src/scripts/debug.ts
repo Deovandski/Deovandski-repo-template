@@ -160,8 +160,6 @@ async function fromBrowser(): Promise<void> {
   set('path', location.pathname);
   set('pageLang', `${root.lang}${root.dir === 'rtl' ? ' (right to left)' : ''}`);
   set('readyLangs', root.dataset.langs?.trim() || word('none'));
-  set('storeKey', root.dataset.store ?? NA);
-  try { set('saved', localStorage.getItem(root.dataset.store ?? '') ?? word('none')); } catch { set('saved', NA); }
   set('display', word(mq('(display-mode: standalone)') || nav.standalone ? 'standalone' : 'tab'));
 
   set('browser', browserName());
@@ -173,6 +171,17 @@ async function fromBrowser(): Promise<void> {
   set('cookies', `${navigator.cookieEnabled ? 'enabled' : 'blocked'} · ${cookies.length ? cookies.join(', ') : 'none set by this site'}`);
   set('local', storageSummary(localStorage));
   set('session', storageSummary(sessionStorage));
+  // SAVES: each thing the site saves (src/lib/saves.ts), if this browser has it: its key, its size, its value (shortened).
+  for (const row of document.querySelectorAll<HTMLElement>('[data-save]')) {
+    const key = row.dataset.save!;
+    try {
+      const all = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i)!);
+      const keys = all.filter((k) => (row.dataset.prefix === undefined ? k === key : k.startsWith(key)));
+      const size = keys.reduce((n, k) => n + k.length + localStorage.getItem(k)!.length, 0);
+      const value = keys.length === 1 ? localStorage.getItem(keys[0])! : keys.join(', ');
+      set(`save:${key}`, keys.length ? `${key} · ${bytes(size * 2)} · ${value.length > 60 ? `${value.slice(0, 57)}...` : value}` : `${key} · ${word('none')}`);
+    } catch { set(`save:${key}`, NA); }
+  }
   set('screen', `${screen.width}×${screen.height} · ${screen.colorDepth}-bit colour${screen.orientation ? ` · ${screen.orientation.type}` : ''}`);
   set('dpr', `${devicePixelRatio}×`);
   set('scheme', `${mq('(prefers-color-scheme: dark)') ? 'dark' : 'light'}${mq('(prefers-contrast: more)') ? ' · more contrast' : ''}`);
