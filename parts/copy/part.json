@@ -1,0 +1,20 @@
+{
+  "about": "Data that belongs to another repo, copied once a day, with one open pull request",
+  "scripts": {
+    "data:copy": "python3 tools/Sync-RepoData.py sync-data.json",
+    "data:check": "python3 tools/Sync-RepoData.py sync-data.json --check"
+  },
+  "rules": [
+    "| [copied-data.md](.claude/rules/copied-data.md) | Data copied from another repo. **Never edit it here** |"
+  ],
+  "fetch": [
+    {
+      "from": "https://raw.githubusercontent.com/Deovandski/Deo-Scripts/main/Python/Sync-RepoData/Sync-RepoData.py",
+      "to": "tools/Sync-RepoData.py"
+    }
+  ],
+  "next": [
+    "say in sync-data.json which repo and which files (all fields: https://github.com/Deovandski/Deo-Scripts/tree/main/Python/Sync-RepoData), then try it with npm run data:copy -- --dry-run.",
+    "turn on Settings > Actions > General > \"Allow GitHub Actions to create and approve pull requests\"."
+  ]
+}

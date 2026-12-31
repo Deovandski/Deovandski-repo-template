@@ -1,0 +1,12 @@
+{
+  "_about": "What this repo copies from another one, once a day (.github/workflows/sync-data.yml). Every CHANGE-THIS is yours to fill in; until then the workflow does nothing. All fields: Deo-Scripts, Python/Sync-RepoData/README.md.",
+  "source": "Deovandski/CHANGE-THIS",
+  "sets": [
+    {
+      "name": "data",
+      "title": "The newest data",
+      "copy": [{ "from": "CHANGE-THIS", "to": "data", "only": ["*.json"] }],
+      "start": ["ci.yml"]
+    }
+  ]
+}

@@ -12,6 +12,7 @@ The starting point for Deovandski's repositories, small or big. It carries the p
 - **Ready-made parts** in [src/components/reusable/](src/components/reusable/README.md): menu, photo viewer, loading screen, install and share buttons, a first-visit welcome (off until you write it), a pill switch, and pan and zoom for a big drawing.
 - **Honest docs:** [AI-DISCLOSURE.md](AI-DISCLOSURE.md) (IBM-style attribution statement and a file-by-file table), [PRIVACY.md](PRIVACY.md) (also the site's `/privacy/` page), [SECURITY.md](SECURITY.md), and a [LICENSE](LICENSE) that is MIT for code and lists what it does not cover (the Vraki typeface, the #HusbandOutWorld series and its trademarks).
 - **Workflows:** CI (type check, tests, code layout, build, translation coverage report, leftover placeholders, no secrets) and Website (build and deploy to GitHub Pages).
+- **Optional parts** in [parts/](parts/README.md), picked when a repo starts: a white paper, a Godot game, a daily copy of another repo's data, an internal site, a terms page.
 - **"Add a language" and "Change request" issue forms** and a PR template with an AI-assistance checkbox.
 
 **Only want one script, not the whole template?** [Deo-Scripts](https://github.com/Deovandski/Deo-Scripts) has standalone versions of several of these tools, each with its own README, that work on any built static site: [New-LlmsTxt](https://github.com/Deovandski/Deo-Scripts/tree/main/Python/New-LlmsTxt) (`llms.txt`, the Markdown copies and the sitemap), [Add-WebAppInstall](https://github.com/Deovandski/Deo-Scripts/tree/main/Python/Add-WebAppInstall) (the installable app and offline worker), [Remove-UnusedBuildImages](https://github.com/Deovandski/Deo-Scripts/tree/main/Python/Remove-UnusedBuildImages) (like `tools/prune-originals.ts`), [Measure-PageWeight](https://github.com/Deovandski/Deo-Scripts/tree/main/Python/Measure-PageWeight) (like `npm run perf`) and more.
@@ -24,6 +25,17 @@ The starting point for Deovandski's repositories, small or big. It carries the p
    npm ci
    npm run init -- your-repo --name "Your Project"
    ```
+   Add `--parts` for what only some repos need, such as `--parts paper,game`:
+
+   | Part | What it adds |
+   |---|---|
+   | `copy` | Data that belongs to another repo, copied once a day at 3:39 AM Central, with one open pull request |
+   | `game` | A Godot game: rules apart from the screens, saves, tests in CI, and a browser version at `/play/` |
+   | `internal` | For a tool only you use: English only, and hidden from search engines |
+   | `paper` | A white paper: chapters, an ideas log, open questions, and a check of its links |
+   | `store` | A terms page at `/terms/`, which app stores ask for next to the privacy page |
+
+   What you don't pick is deleted from the new repo. `npm run parts -- <name>` adds one later.
    For a custom domain or a `<user>.github.io` repo, also run `node tools/address.ts https://your-address`.
 3. Rewrite `src/pages/index.astro` with the project's content. Keep or delete the `notes` collection (`src/content/notes/`, `src/pages/notes/`). Fill in the `_(…)_` parts of AI-DISCLOSURE.md and the top of CLAUDE.md. Replace the banner at the top of this README (`assets/`) with the project's own, or delete it. Make the project's link preview, the picture a shared link shows: edit `tools/link-preview.html` and run `npm run link-preview`. In LICENSE, keep only the "Not covered" items that apply.
    **Is it a game?** Go through the questions in [docs/GAME-ENGINE.md](docs/GAME-ENGINE.md) before writing any game code.
@@ -49,6 +61,7 @@ The starting point for Deovandski's repositories, small or big. It carries the p
 | `npm run photos:strip-gps` | Takes the location out of every picture; run it before committing a photo (`-- --check` only looks) |
 | `npm run link-preview` | Makes the picture a shared link shows, from `tools/link-preview.html` |
 | `npm run init -- <repo-name>` | First step in a new repo |
+| `npm run parts` | The optional parts, and `-- <name>` adds one |
 | `npm run template:diff` | In a repo made from this one: which shared files are behind the template (`-- <file>` shows one, `-- --take <file>` takes it) |
 | `node tools/godot.ts` | Only for a repo with a Godot game: downloads Godot into `~/godot`, checked against the SHA-512 in `tools/godot.sha512` (`--templates web`, `--pin <version>`) |
 
@@ -75,6 +88,8 @@ tools/strip-gps.ts     takes the location out of every picture, and checks none 
 tools/photos-resize.ts shrinks photos bigger than the site shows them (npm run photos:resize)
 tools/link-preview.ts  takes the picture of tools/link-preview.html (npm run link-preview)
 tools/init.ts          fills in the repo name in a new repo
+tools/parts.ts         the optional parts (parts/ in the template, gone after init)
+tools/names.ts         the template's placeholders, for init, parts and template:diff
 tools/template-diff.ts what differs from the template today (npm run template:diff)
 tools/test-*.ts        the tests (npm test)
 tools/godot.ts         only for a repo with a Godot game: downloads Godot, checked against tools/godot.sha512

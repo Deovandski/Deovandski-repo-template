@@ -66,7 +66,7 @@ jobs:
         shell: bash
         run: |
           # The files left out here talk about the placeholder on purpose.
-          left=$(git grep -l 'REPO-NAME' -- ':!README.md' ':!.github/workflows' ':!tools/init.ts' ':!tools/template-diff.ts' ':!tools/test-new-repo.ts' || true)
+          left=$(git grep -l 'REPO-NAME' -- ':!README.md' ':!.github/workflows' ':!tools/init.ts' ':!tools/names.ts' ':!tools/test-new-repo.ts' || true)
           if [ -n "$left" ]; then
             echo "::warning::REPO-NAME is still in these files; see 'Starting a new repo' in README.md:"
             echo "$left"
@@ -87,7 +87,7 @@ jobs:
         id: project
         shell: bash
         run: |
-          file=$(git ls-files 'project.godot' '*/project.godot' | head -n1)
+          file=$(git ls-files 'project.godot' '*/project.godot' ':!parts' | head -n1)
           if [ -n "$file" ]; then
             echo "Godot project: $file"
             echo "found=true" >> "$GITHUB_OUTPUT"
@@ -123,6 +123,9 @@ jobs:
         env:
           PROJECT_DIR: ${{ steps.project.outputs.dir }}
         run: ~/godot/godot --headless --path "$PROJECT_DIR" --import
+      - name: The game's tests pass
+        if: steps.project.outputs.found == 'true' && hashFiles('tools/game-tests.ts') != ''
+        run: node tools/game-tests.ts
 
   # Phones save where a photo was taken inside the picture, and git keeps it even after the file is fixed (#48).
   photos:

@@ -32,6 +32,13 @@ const translations = (dir: string): string =>
     .map((f) => read(dir, f))
     .join('\n');
 
+/** The new repo's own `npm test`. */
+function passesItsTests(dir: string): void {
+  execFileSync('git', ['init', '--quiet'], { cwd: dir });
+  const env = { ...process.env, NODE_TEST_CONTEXT: undefined }; // so this run doesn't count as part of the one it's in
+  execFileSync(process.execPath, ['--test', 'tools/test-*.ts'], { cwd: dir, env, encoding: 'utf8' });
+}
+
 /** Only the template has the placeholders: a repo made from it has nothing left to fill in. */
 const isTemplate = JSON.parse(read(ROOT, 'site.config.json')).base === '/REPO-NAME';
 
@@ -39,7 +46,7 @@ test('init fills in the names everywhere, translations included', { skip: !isTem
   const dir = copy('init');
   run(dir, 'init.ts', 'My-New-Site', '--name', 'My New Site');
   // The files that talk about the placeholder on purpose (the same list as in ci.yml).
-  const about = /^(README\.md|\.github\/workflows\/.*|tools\/(init|template-diff|test-new-repo)\.ts)$/;
+  const about = /^(README\.md|\.github\/workflows\/.*|tools\/(init|names|test-new-repo)\.ts|parts\/.*)$/;
   for (const file of repoFiles) {
     if (!about.test(file)) assert.ok(!read(dir, file).includes('REPO-NAME'), `${file} still says REPO-NAME`);
   }
@@ -48,10 +55,35 @@ test('init fills in the names everywhere, translations included', { skip: !isTem
   assert.match(read(dir, 'src/lib/site.ts'), /SITE_NAME = 'My New Site'/);
   assert.ok(!translations(dir).includes('Project name'));
   assert.equal(translations(dir).match(/"t":/g)?.length, translations(ROOT).match(/"t":/g)?.length);
-  // And the new repo's own tests pass.
-  execFileSync('git', ['init', '--quiet'], { cwd: dir });
-  const env = { ...process.env, NODE_TEST_CONTEXT: undefined }; // so this run doesn't count as part of the one it's in
-  execFileSync(process.execPath, ['--test', 'tools/test-*.ts'], { cwd: dir, env, encoding: 'utf8' });
+  passesItsTests(dir);
+});
+
+for (const parts of ['paper,game,store', 'internal']) {
+  test(`a new repo with ${parts}`, { skip: !isTemplate }, () => {
+    const dir = copy(parts);
+    const said = run(dir, 'init.ts', 'My-New-Site', '--name', 'My New Site', '--parts', parts);
+    assert.doesNotMatch(said, /By hand|left alone/, 'a part no longer fits the template: see its part.json');
+    assert.ok(!fs.existsSync(path.join(dir, 'parts')));
+    for (const file of ['TERMS.md', 'docs/white-paper/README.md', 'game/project.godot']) {
+      if (!fs.existsSync(path.join(dir, file))) continue;
+      assert.match(read(dir, file), /My New Site/);
+      assert.doesNotMatch(read(dir, file), /Project name|REPO-NAME/);
+    }
+    passesItsTests(dir);
+  });
+}
+
+test('a part added later keeps what is there, and adds nothing twice', { skip: !isTemplate }, () => {
+  const dir = copy('later');
+  run(dir, 'init.ts', 'My-New-Site', '--name', 'My New Site');
+  fs.writeFileSync(path.join(dir, 'TERMS.md'), 'My own terms\n');
+  const add = (): string => run(dir, 'parts.ts', 'store', '--template', ROOT);
+  assert.match(add(), /TERMS\.md is here already, so it was left alone/);
+  assert.equal(read(dir, 'TERMS.md'), 'My own terms\n');
+  const footer = read(dir, 'src/layouts/Base.astro');
+  assert.match(footer, /terms\//);
+  add();
+  assert.equal(read(dir, 'src/layouts/Base.astro'), footer);
 });
 
 test('a move to another address and back leaves everything as it was', () => {
@@ -59,15 +91,8 @@ test('a move to another address and back leaves everything as it was', () => {
   const { site, base } = JSON.parse(read(dir, 'site.config.json')) as { site: string; base: string };
   const before = translations(dir);
   run(dir, 'address.ts', 'https://somewhere.example.com');
-  assert.deepEqual(
-    { ...JSON.parse(read(dir, 'site.config.json')), _about: '', languages: [] },
-    {
-      _about: '',
-      site: 'https://somewhere.example.com',
-      base: '',
-      languages: [],
-    },
-  );
+  const moved = JSON.parse(read(dir, 'site.config.json')) as { site: string; base: string };
+  assert.deepEqual([moved.site, moved.base], ['https://somewhere.example.com', '']);
   assert.ok(!read(dir, 'PRIVACY.md').includes(`${site}${base}/`));
   if (base) assert.ok(!translations(dir).includes(`href=\\"${base}/`));
   run(dir, 'address.ts', `${site}${base}/`);

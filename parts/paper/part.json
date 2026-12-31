@@ -1,0 +1,20 @@
+{
+  "about": "A white paper: chapters, an ideas log, open questions, and a check of its links in CI",
+  "scripts": {
+    "paper": "node tools/ideas-log.ts",
+    "paper:check": "node tools/ideas-log.ts --check"
+  },
+  "rules": [
+    "| [white-paper.md](.claude/rules/white-paper.md) | The white paper: what is decided, what is only proposed, and every idea so far |"
+  ],
+  "edits": [
+    {
+      "file": "AI-DISCLOSURE.md",
+      "after": "| [tools/](tools)",
+      "add": [
+        "| [docs/white-paper/](docs/white-paper) | Deovandski's direction and ideas. | The AI wrote the layout and keeps the log. What is decided is Deovandski's. |"
+      ]
+    }
+  ],
+  "next": ["fill in the _(blanks)_ in docs/white-paper/README.md with Deovandski's own direction."]
+}

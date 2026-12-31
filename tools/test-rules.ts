@@ -16,7 +16,7 @@ const repoFiles = execFileSync('git', ['ls-files', '-z', '--cached', '--others',
   .filter((f) => f && fs.existsSync(path.join(ROOT, f)));
 
 /** Folders a repo may not have (yet): a rule for them is allowed to find nothing. */
-const MAYBE = ['game/**', 'src/assets/**', 'src/content/**'];
+const MAYBE = ['content/i18n/**', 'game/**', 'src/assets/**', 'src/content/**'];
 
 test('CLAUDE.md lists every rules file, A to Z', () => {
   const listed = [...read('CLAUDE.md').matchAll(/^\| \[([\w-]+\.md)\]\(\.claude\/rules\/\1\)/gm)].map((m) => m[1]);

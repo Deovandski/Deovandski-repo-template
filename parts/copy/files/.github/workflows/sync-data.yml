@@ -1,0 +1,39 @@
+name: Daily copy
+
+# Once a day it compares the files named in sync-data.json with the repo they belong to. When something is new it opens
+# one pull request for each set, or updates the one already open. It copies files and runs nothing from the other repo.
+# The work is done by tools/Sync-RepoData.py (its home is Deo-Scripts, Python/Sync-RepoData). You merge.
+#
+# One-time setup: Settings > Actions > General > Workflow permissions > "Allow GitHub Actions to create and approve pull
+# requests". Without it the branch is still pushed, and the run says where to open the pull request by hand.
+on:
+  schedule:
+    - cron: "39 3 * * *"            # 3:39 AM, the same minute in all of Deovandski's repositories (Deovandski, 2026-12-26)
+      timezone: "America/Chicago"   # summer and winter
+  workflow_dispatch:
+
+permissions:
+  contents: write        # push the branches
+  pull-requests: write
+  actions: write         # start CI: a pull request opened by a workflow doesn't start it by itself
+
+concurrency:
+  group: sync-data
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    if: github.repository == 'Deovandski/REPO-NAME'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Copy the newest, and offer it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if grep -q '"[^"]*CHANGE-THIS"' sync-data.json; then
+            echo "::notice::sync-data.json doesn't say yet what to copy, so there is nothing to do."
+            exit 0
+          fi
+          python3 tools/Sync-RepoData.py sync-data.json --offer
