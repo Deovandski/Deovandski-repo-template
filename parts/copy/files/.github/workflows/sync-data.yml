@@ -9,7 +9,7 @@ name: Daily copy
 on:
   schedule:
     - cron: "39 3 * * *"            # 3:39 AM, the same minute in all of Deovandski's repositories (Deovandski, 2026-12-26)
-      timezone: "America/Chicago"   # summer and winter
+      timezone: "America/Chicago"   # summer and winter; GitHub starts it when it has room, often hours later
   workflow_dispatch:
 
 permissions:

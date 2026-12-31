@@ -37,6 +37,7 @@ More rules are in [.claude/rules/](.claude/rules), one file per subject. Claude 
 | [publishing.md](.claude/rules/publishing.md) | The build, the workflows, the address, the installed app, search engines and AI readers |
 | [site-parts.md](.claude/rules/site-parts.md) | The menu, Settings, the loading screen, the link preview, the missing page |
 | [translations.md](.claude/rules/translations.md) | The 14 languages. **Never hard-code visible English in TypeScript,** and translate in batches, after a change merges or when asked |
+| [workflows.md](.claude/rules/workflows.md) | The workflows: keeping pull request checks fast, time limits, scheduled runs |
 
 A new subject gets a new file there with its own `paths:`, never a longer page here. `npm test` checks that every `paths:` line finds something and that this table lists every file.
 

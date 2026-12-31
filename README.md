@@ -29,7 +29,7 @@ The starting point for Deovandski's repositories, small or big. It carries the p
 
    | Part | What it adds |
    |---|---|
-   | `copy` | Data that belongs to another repo, copied once a day at 3:39 AM Central, with one open pull request |
+   | `copy` | Data that belongs to another repo, copied once a day, with one open pull request |
    | `game` | A Godot game: rules apart from the screens, saves, tests in CI, and a browser version at `/play/` |
    | `internal` | For a tool only you use: English only, and hidden from search engines |
    | `paper` | A white paper: chapters, an ideas log, open questions, and a check of its links |

@@ -2,13 +2,14 @@ name: Parts
 
 # Only in the template: makes new repos with the optional parts (parts/README.md) and checks them the way their own CI
 # will. `npm run init` deletes this file together with parts/.
+# A pull request tries Linux and Windows. macOS waits for the night (nightly.yml): a free Mac took GitHub 5 minutes to
+# find on 2026-12-31, and once it found none in 15 and gave up. To try a branch on all three before merging: Actions tab >
+# Parts > Run workflow, and pick the branch.
 on:
   pull_request:
     paths-ignore: ["content/i18n/**", "**/*.md"]
-  push:
-    branches: [main]
-    paths-ignore: ["content/i18n/**", "**/*.md"]
   workflow_dispatch:
+  workflow_call:   # from nightly.yml
 
 permissions:
   contents: read
@@ -18,14 +19,15 @@ jobs:
     name: A new repo with ${{ matrix.parts }} on ${{ matrix.os }}
     if: github.repository == 'Deovandski/Deovandski-repo-template'
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        parts: ["copy,game,paper,store", "internal"]
-        os: [ubuntu-latest]
-        include: # CI runs on Linux, but the same commands are typed on Windows and macOS too.
-          - { parts: "copy,game,paper,store", os: windows-latest }
-          - { parts: "copy,game,paper,store", os: macos-latest }
+        parts: ["copy,game,paper,store"]
+        # CI runs on Linux, but the same commands are typed on Windows and macOS too.
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest", "windows-latest"]' || '["ubuntu-latest", "windows-latest", "macos-latest"]') }}
+        include:
+          - { parts: internal, os: ubuntu-latest }
     defaults:
       run:
         shell: bash
@@ -78,4 +80,8 @@ jobs:
         if: contains(matrix.parts, 'game')
         run: |
           npm run game:test
+          # Playing the game leaves a log in its user folder. The tests have folders of their own, so there is none here.
+          for data in ~/.local/share/godot ~/AppData/Roaming/Godot ~/Library/Application\ Support/Godot; do
+            if [ -e "$data/app_userdata/New Repo/logs" ]; then echo "::error::The tests used the player's own folder, in $data."; exit 1; fi
+          done
           npm run game:web

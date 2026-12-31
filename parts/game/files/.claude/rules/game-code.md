@@ -18,7 +18,7 @@ The template's `game` part, laid out like The-Lenders-of-Vraki. What it shows at
 
 - **A screen never changes `g` itself.** Then a test can play everything a player can, and years pass in a moment.
 - **The clock is the real one,** not the frames: a browser stops drawing a hidden tab.
-- **`npm run game:test`** before every PR that touches the game. CI's Godot job runs the same.
+- **`npm run game:test`** before every PR that touches the game. CI's Godot job runs the same. Every core plays a different test, and each test has a `user://` folder of its own, so no test meets another's saves or yours.
 - **`npm run game:web`**, after `npm run build`, puts the browser version at `/play/`. The Website workflow does it on every deploy. `/play/` has one copy for every language.
 - **Saves:** [docs/SAVE_FORMAT.md](../../docs/SAVE_FORMAT.md) is kept in step with the code, and says when the version goes up. What the game saves is named in PRIVACY.md. The site's Master reset doesn't touch it.
 - **Commit the `.import` files** Godot writes next to pictures and sounds, and the `.uid` files next to scripts. `.godot/` stays out of git.
