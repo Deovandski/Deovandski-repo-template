@@ -9,7 +9,14 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'dist', '_site', '.astro']);
-const SKIP_FILES = new Set(['README.md', 'package-lock.json', 'tools/init.ts']);
+/** Left alone: they talk about the placeholder on purpose (the same list as in ci.yml). */
+const SKIP_FILES = new Set([
+  'README.md',
+  'package-lock.json',
+  'tools/init.ts',
+  'tools/template-diff.ts',
+  'tools/test-new-repo.ts',
+]);
 const SKIP_PATH = /^\.github\/workflows\//;
 const TEXT = /\.(astro|ts|mjs|js|json|md|css|html|yml|yaml|svg|txt)$|^(LICENSE|CLAUDE\.md)$/;
 

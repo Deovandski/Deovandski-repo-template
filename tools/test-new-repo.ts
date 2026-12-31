@@ -14,7 +14,7 @@ after(() => fs.rmSync(temp, { recursive: true, force: true, maxRetries: 5 }));
 const repoFiles = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd: ROOT })
   .toString()
   .split('\0')
-  .filter((f) => f && fs.existsSync(path.join(ROOT, f)));
+  .filter((f) => f && fs.lstatSync(path.join(ROOT, f), { throwIfNoEntry: false })?.isFile());
 function copy(name: string): string {
   const to = path.join(temp, name);
   for (const f of repoFiles) fs.cpSync(path.join(ROOT, f), path.join(to, f));
@@ -48,6 +48,10 @@ test('init fills in the names everywhere, translations included', { skip: !isTem
   assert.match(read(dir, 'src/lib/site.ts'), /SITE_NAME = 'My New Site'/);
   assert.ok(!translations(dir).includes('Project name'));
   assert.equal(translations(dir).match(/"t":/g)?.length, translations(ROOT).match(/"t":/g)?.length);
+  // And the new repo's own tests pass.
+  execFileSync('git', ['init', '--quiet'], { cwd: dir });
+  const env = { ...process.env, NODE_TEST_CONTEXT: undefined }; // so this run doesn't count as part of the one it's in
+  execFileSync(process.execPath, ['--test', 'tools/test-*.ts'], { cwd: dir, env, encoding: 'utf8' });
 });
 
 test('a move to another address and back leaves everything as it was', () => {
