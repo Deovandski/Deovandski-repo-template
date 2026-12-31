@@ -1,0 +1,48 @@
+name: Nightly
+
+# What is too slow for every pull request, once a night and only when main has moved since the last night that went well.
+# Here that is the Parts workflow with macOS. Only in the template: `npm run init` deletes this file. A repo with slow
+# builds of its own (a game for phones, say) starts from a copy: see .claude/rules/workflows.md.
+# From Sinoi-the-fisherman (.github/workflows/nightly.yml).
+# To run it right away: Actions tab > Nightly > Run workflow (it runs even when main hasn't moved).
+on:
+  schedule:
+    - cron: "39 3 * * *"            # 3:39 AM, the same minute in all of Deovandski's repositories (Deovandski, 2026-12-26)
+      timezone: "America/Chicago"   # summer and winter; GitHub starts it when it has room, often hours later
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  # The last run of this workflow on main that went well was at this same commit: nothing to do. One that failed doesn't
+  # count, so the next night tries again.
+  moved:
+    name: Has main moved?
+    if: github.repository == 'Deovandski/Deovandski-repo-template'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read   # this workflow's own earlier runs
+    outputs:
+      build: ${{ steps.last.outputs.build }}
+    steps:
+      - name: Compare with the last run that went well
+        id: last
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/nightly.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // ""')
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$last" = "$GITHUB_SHA" ]; then build=no; else build=yes; fi
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+          echo "Last run: ${last:-never}. Now: $GITHUB_SHA. Run: $build." | tee -a "$GITHUB_STEP_SUMMARY"
+
+  parts:
+    name: Parts
+    needs: moved
+    if: needs.moved.outputs.build == 'yes'
+    uses: ./.github/workflows/parts.yml

@@ -4,7 +4,7 @@ What only some repos need. `npm run init -- <repo> --parts paper,game` adds the 
 
 | Part | What it adds |
 |---|---|
-| [copy](copy) | Data that belongs to another repo, copied once a day at 3:39 AM Central, with one open pull request |
+| [copy](copy) | Data that belongs to another repo, copied once a day, with one open pull request |
 | [game](game) | A Godot game: rules apart from the screens, saves, tests in CI, and a browser version at `/play/` |
 | [internal](internal) | For a tool only you use: English only, and hidden from search engines |
 | [paper](paper) | A white paper: chapters, an ideas log, open questions, and a check of its links in CI |
@@ -24,4 +24,4 @@ A folder with `part.json` and `files/`. Everything in `files/` is copied to the 
 | `fetch` | Files with a home in another repo, downloaded when the part is added |
 | `next` | What is left to do by hand |
 
-The **Parts** workflow makes new repos with these parts, then checks, tests and builds them.
+The **Parts** workflow makes new repos with these parts, then checks, tests and builds them: on Linux and Windows for a pull request, and on macOS too every night that `main` has moved (the **Nightly** workflow).

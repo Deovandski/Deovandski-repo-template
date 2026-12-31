@@ -1,9 +1,10 @@
-// Runs the game's tests (game/tests/), several at a time, and says which failed. CI runs it too.
+// Runs the game's tests (game/tests/), one per core at a time, and says which failed. CI runs it too.
 //
 //   node tools/game-tests.ts                all of them
 //   node tools/game-tests.ts saves smoke    only those
 //
 // test_<name>.gd runs without a screen and prints "<NAME> OK" at the end; <name>.tscn is a scene that does the same.
+// Each has a user:// folder of its own, so tests side by side never meet each other's saves, or yours.
 // Needs Godot (node tools/godot.ts). GODOT names another Godot than the one it installs. From The-Lenders-of-Vraki.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -26,9 +27,9 @@ const named = process.argv.slice(2);
 const tests = named.length ? all.filter((t) => named.includes(t.name)) : all;
 if (!tests.length) throw new Error(`No such test. There are: ${all.map((t) => t.name).join(', ')}`);
 
-function godot(run: string[]): Promise<{ code: number | null; out: string }> {
+function godot(run: string[], env = process.env): Promise<{ code: number | null; out: string }> {
   return new Promise((resolve) => {
-    const options = { timeout: MINUTES * 60_000, killSignal: 'SIGKILL' } as const;
+    const options = { timeout: MINUTES * 60_000, killSignal: 'SIGKILL', env } as const;
     const child = spawn(GODOT, ['--headless', '--path', GAME, ...run], options);
     let out = '';
     const read = (d: Buffer): void => {
@@ -49,13 +50,19 @@ if (imported.code !== 0 || imported.out.includes('SCRIPT ERROR')) {
   throw new Error('The project does not import.');
 }
 
+const homes = fs.mkdtempSync(path.join(os.tmpdir(), 'game-tests-'));
+process.on('exit', () => fs.rmSync(homes, { recursive: true, force: true, maxRetries: 5 }));
+
 let failed = 0;
 const waiting = [...tests];
 await Promise.all(
   Array.from({ length: Math.max(2, os.cpus().length) }, async () => {
     for (let t = waiting.shift(); t; t = waiting.shift()) {
       const began = Date.now();
-      const { code, out } = await godot(t.run);
+      const home = path.join(homes, t.name);
+      fs.mkdirSync(home);
+      // Where Godot keeps user://: APPDATA on Windows, XDG_DATA_HOME elsewhere.
+      const { code, out } = await godot(t.run, { ...process.env, APPDATA: home, XDG_DATA_HOME: home });
       const good = code === 0 && out.includes(`${t.name.toUpperCase()} OK`) && !out.includes('SCRIPT ERROR');
       if (!good) {
         failed++;
