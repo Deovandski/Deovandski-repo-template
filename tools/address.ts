@@ -56,7 +56,7 @@ if (`${written.site}${written.base}/` !== next)
   throw new Error('site.config.json could not be changed: is "site" or "base" laid out differently?');
 
 const stores = path.join(ROOT, 'content', 'i18n');
-const translations = (fs.readdirSync(stores, { recursive: true }) as string[])
+const translations = (fs.existsSync(stores) ? (fs.readdirSync(stores, { recursive: true }) as string[]) : [])
   .filter((f) => f.endsWith('.json'))
   .map((f) => path.join(stores, f));
 /** The links inside the site, as a translation keeps them (href=\"/privacy/\"): from the old base path to the new one. */

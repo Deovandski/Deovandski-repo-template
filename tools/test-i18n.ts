@@ -16,7 +16,10 @@ test('spaces, quote style and generated style ids leave a hash alone; a word cha
 });
 
 test('every language has its name, its banner and its glossary', () => {
-  assert.ok(languages().length);
+  assert.ok(
+    languages().length ||
+      !JSON.parse(fs.readFileSync(path.join(STORE, '../../site.config.json'), 'utf8')).languages.length,
+  );
   for (const code of languages()) {
     const meta = JSON.parse(fs.readFileSync(path.join(STORE, code, 'meta.json'), 'utf8')) as Record<string, string>;
     assert.ok(meta.name && meta.banner, `${code}/meta.json`);

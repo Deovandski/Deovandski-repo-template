@@ -1,0 +1,28 @@
+{
+  "about": "A terms page at /terms/, next to the privacy page. App stores ask for both",
+  "edits": [
+    {
+      "file": "src/layouts/Base.astro",
+      "after": "      <p>Built with AI assistance",
+      "add": ["      <p><a href={url('terms/')}>Terms of service</a></p>"]
+    },
+    {
+      "file": ".claude/rules/site-parts.md",
+      "after": "`/privacy/` (`src/pages/privacy.astro`)",
+      "add": [
+        "",
+        "## The terms page",
+        "`/terms/` (`src/pages/terms.astro`) shows TERMS.md, the same way. While TERMS.md has a `_(blank)_` left, the page stays out of search engines and the build says so. When the terms change, change the date at the top too."
+      ]
+    },
+    {
+      "file": "AI-DISCLOSURE.md",
+      "after": "| [tools/](tools)",
+      "add": ["| [TERMS.md](TERMS.md) | The template's starting text. | Written by the AI. |"]
+    }
+  ],
+  "next": [
+    "fill in the _(blanks)_ in TERMS.md and read it through: it is a starting text, not legal advice.",
+    "a store wants the full addresses of /privacy/ and /terms/. They must not change once a store links to them."
+  ]
+}

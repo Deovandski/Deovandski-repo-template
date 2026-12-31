@@ -17,6 +17,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import * as prettier from 'prettier';
+import { fillNames, isText, keepsPlaceholder, namesOf } from './names.ts';
 
 const TEMPLATE = 'https://github.com/Deovandski/Deovandski-repo-template';
 /** Files every repo keeps the same. A repo's own pages, words, menu, colours and translations aren't here. */
@@ -52,21 +53,13 @@ if (!given) execFileSync('git', ['clone', '--quiet', '--no-checkout', TEMPLATE, 
 const git = (...a: string[]): Buffer =>
   execFileSync('git', a, { cwd: template, maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] });
 
-const siteFile = path.join(repo, 'src/lib/site.ts');
-const site = fs.existsSync(siteFile) ? fs.readFileSync(siteFile, 'utf8') : '';
-const repoName = site.match(/github\.com\/[\w-]+\/([\w.-]+)/)?.[1] ?? path.basename(repo);
-const siteName = site.match(/SITE_NAME = (['"])(.*?)\1/)?.[2] ?? 'Project name';
-
-const TEXT = /\.(astro|css|html|js|json|md|mjs|sha512|ts|yml)$|(^|\/)\.[a-z]+$/;
+const names = namesOf(repo);
 /** The template's file as `npm run init` would have left it here. */
-function filled(file: string, content: Buffer): Buffer {
-  if (!TEXT.test(file) || file.startsWith('.github/workflows/') || file === 'tools/init.ts') return content;
-  const text = content.toString().replaceAll('REPO-NAME', () => repoName);
-  return Buffer.from(file.startsWith('src/') ? text.replaceAll('Project name', () => siteName) : text);
-}
+const filled = (file: string, content: Buffer): Buffer =>
+  isText(file) && !keepsPlaceholder(file) ? Buffer.from(fillNames(file, content.toString(), names)) : content;
 /** Only what matters for "is it the same?": TypeScript is laid out the same way first. */
 async function plain(file: string, content: Buffer): Promise<string> {
-  if (!TEXT.test(file)) return content.toString('base64');
+  if (!isText(file)) return content.toString('base64');
   const text = content.toString().replaceAll('\r\n', '\n').trimEnd();
   if (!file.endsWith('.ts')) return text;
   return prettier.format(text, { parser: 'typescript', singleQuote: true, printWidth: 120 }).catch(() => text);
@@ -112,7 +105,7 @@ if (take) {
       [theirs, latest(file)],
     ] as const) {
       fs.mkdirSync(path.dirname(to), { recursive: true });
-      fs.writeFileSync(to, TEXT.test(file) ? `${await plain(file, content)}\n` : content);
+      fs.writeFileSync(to, isText(file) ? `${await plain(file, content)}\n` : content);
     }
     const diff = ['diff', '--no-index', '--', path.relative(temp, mine), path.relative(temp, theirs)];
     spawnSync('git', diff, { cwd: temp, stdio: 'inherit' });
@@ -128,7 +121,7 @@ if (take) {
   }
   const { same, behind, changed, missing } = found;
   console.log(
-    `${repoName}: ${same.length} the same, ${behind.length} behind, ${changed.length} changed here, ${missing.length} missing.`,
+    `${names.repo}: ${same.length} the same, ${behind.length} behind, ${changed.length} changed here, ${missing.length} missing.`,
   );
   if (behind.length + changed.length + missing.length) {
     console.log('See one: npm run template:diff -- <file>. Take it: npm run template:diff -- --take <file>.');

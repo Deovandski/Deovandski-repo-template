@@ -1,0 +1,29 @@
+{
+  "about": "For a tool only you use: English only, and hidden from search engines",
+  "rules": [
+    "| [internal-site.md](.claude/rules/internal-site.md) | This site is internal: English only, and hidden from search engines |"
+  ],
+  "edits": [
+    { "file": "site.config.json", "swap": "\"hidden\": false", "with": "\"hidden\": true" },
+    {
+      "file": "site.config.json",
+      "swap": "[\"zh\", \"ja\", \"pt\", \"es\", \"ar\", \"ko\", \"ms\", \"th\", \"de\", \"vi\", \"it\", \"fr\", \"hi\", \"id\"]",
+      "with": "[]"
+    },
+    { "file": "PRIVACY.md", "cut": "The website is also offered in other languages." },
+    { "file": "PRIVACY.md", "swap": "saves your Language and Text size choices", "with": "saves your Text size" },
+    {
+      "file": "PRIVACY.md",
+      "swap": "so they are remembered next time. They never leave",
+      "with": "so it is remembered next time. It never leaves"
+    },
+    { "file": "src/lib/saves.ts", "swap": "'language and text size'", "with": "'text size'" },
+    { "file": "AI-DISCLOSURE.md", "cut": "- **The translations are AI-written, and every translated page says so.**" },
+    { "file": "AI-DISCLOSURE.md", "cut": "| [content/i18n](content/i18n) |" }
+  ],
+  "remove": ["content/i18n", ".github/ISSUE_TEMPLATE/language-request.yml"],
+  "next": [
+    "hidden isn't private: anybody with the address can open the site, and the repo is public unless you change that.",
+    "skip the steps about Google and Bing in README.md."
+  ]
+}

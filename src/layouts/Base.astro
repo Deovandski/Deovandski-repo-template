@@ -9,7 +9,7 @@ import NavMenu from '../components/reusable/NavMenu.astro';
 import PixelLoader from '../components/reusable/PixelLoader.astro';
 import WelcomeDialog from '../components/reusable/WelcomeDialog.astro';
 import { LOADER } from '../lib/loader';
-import { BASE, LINK_PREVIEW, NAV, REPO_URL, SITE_NAME, STORAGE_KEY, THEME_COLOR, isCurrent, url } from '../lib/site';
+import { BASE, LINK_PREVIEW, NAV, REPO_URL, SITE_NAME, STORAGE_KEY, THEME_COLOR, isCurrent, site, url } from '../lib/site';
 import { WELCOME, WELCOME_KEY } from '../lib/welcome';
 
 interface Props {
@@ -26,11 +26,11 @@ interface Props {
   /** The picture a shared link shows, 1200 x 630, from public/. The site's own (LINK_PREVIEW) by default. */
   image?: { src: string; alt: string };
 }
-const { title, description, section, noindex = false, welcome = true, bodyClass, image = LINK_PREVIEW } = Astro.props;
+const { title, description, section, noindex = site.hidden, welcome = true, bodyClass, image = LINK_PREVIEW } = Astro.props;
 const fullTitle = section ? `${title} · ${section}` : title;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 // Every page at <path>/ has a Markdown copy at <path>/index.md, written by tools/llms.ts (the 404 page doesn't).
-const markdownTwin = Astro.url.pathname.endsWith('/') && !/\/404\/?$/.test(Astro.url.pathname) ? `${Astro.url.pathname}index.md` : null;
+const markdownTwin = !site.hidden && Astro.url.pathname.endsWith('/') && !/\/404\/?$/.test(Astro.url.pathname) ? `${Astro.url.pathname}index.md` : null;
 ---
 <!doctype html>
 <html lang="en" data-base={BASE} data-store={STORAGE_KEY}>
@@ -78,7 +78,7 @@ const markdownTwin = Astro.url.pathname.endsWith('/') && !/\/404\/?$/.test(Astro
   <link rel="canonical" href={canonical}>
   <!-- For AI tools and crawlers: this page as Markdown, and the index of every page (both written by tools/llms.ts). -->
   {markdownTwin && <link rel="alternate" type="text/markdown" href={markdownTwin}>}
-  <link rel="alternate" type="text/markdown" href={url('llms.txt')}>
+  {!site.hidden && <link rel="alternate" type="text/markdown" href={url('llms.txt')}>}
   <script is:inline>
     // Before first paint: text size, and on a first visit the browser's language (once it's 90% translated).
     // The storage key matches src/scripts/settings.ts.
@@ -119,7 +119,7 @@ const markdownTwin = Astro.url.pathname.endsWith('/') && !/\/404\/?$/.test(Astro
     <footer>
       <p>Made by <a href="https://github.com/Deovandski">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href={`${REPO_URL}/blob/main/LICENSE`}>MIT license</a>.</p>
       <p>Built with AI assistance from the author's originals: <a href={`${REPO_URL}/blob/main/AI-DISCLOSURE.md`}>AI disclosure</a>. <a href={url('privacy/')}>Privacy</a>.</p>
-      <p translate="no"><a href={url('llms.txt')}>llms.txt</a> · <a href={url('llms-full.txt')}>llms-full.txt</a></p>
+      {!site.hidden && <p translate="no"><a href={url('llms.txt')}>llms.txt</a> · <a href={url('llms-full.txt')}>llms-full.txt</a></p>}
     </footer>
   </div>
 

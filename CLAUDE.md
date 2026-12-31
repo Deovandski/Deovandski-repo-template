@@ -77,6 +77,7 @@ Many PRs are open at once and merge in any order, so build every repo to keep th
 |---|---|
 | Add a page | A file in `src/pages/` (`about.astro` → `/about/`). Wrap it in `<Base title="…" description="…">`. Add it to `NAV` in `src/lib/site.ts` if it belongs in the menu. |
 | Add many similar pages (posts, chapters, lore entries) | A content collection: a folder in `src/content/`, its schema in `src/content.config.ts`, and a `[...slug].astro` page that lists or renders it (copy `notes`). The schema is the contract: `npm run check` fails on a file that doesn't match it. |
+| Add an optional part (white paper, game, daily copy, internal site, terms page) | `npm run parts` lists them, `npm run parts -- <name>` adds one from the template. In the template itself they are in `parts/`, and `parts/README.md` says how one is made. |
 | Bring in a fix from the template | `npm run template:diff` lists the shared files that are behind the template, were changed here or are missing. `-- <file>` shows one, `-- --take <file>` takes it. A fix to a shared file here belongs in the template too: say so in the PR. |
 | Change the header, footer or anything on every page | `src/layouts/Base.astro` or a component in `src/components/`. Never paste the header into a page. |
 | Link inside the site | `url('notes/')` from `src/lib/site.ts`, never a bare `/notes/` (the base path differs per repo, and `tools/i18n.ts` moves `url()` links into each language). |

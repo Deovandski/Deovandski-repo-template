@@ -1,0 +1,42 @@
+{
+  "about": "A Godot game: rules apart from the screens, saves, tests in CI, and a browser version at /play/",
+  "scripts": {
+    "game:test": "node tools/game-tests.ts",
+    "game:web": "node tools/web-game.ts"
+  },
+  "rules": ["| [game-code.md](.claude/rules/game-code.md) | How the game is put together, its tests and its saves |"],
+  "edits": [
+    {
+      "file": ".gitignore",
+      "after": "work*.json",
+      "add": ["", "# The game: Godot's cache and exports", ".godot/", "/build/"]
+    },
+    {
+      "file": "src/lib/site.ts",
+      "after": "export const NAV",
+      "add": ["  { href: url('play/'), label: 'Play' },"]
+    },
+    {
+      "file": "PRIVACY.md",
+      "after": "<!-- If the project also ships an app",
+      "add": [
+        "",
+        "## The game",
+        "",
+        "The game, in the browser at `/play/`, saves how far you are in your browser's own storage (IndexedDB), in a folder called `REPO-NAME`. It stays on your device and is never sent anywhere. Master reset leaves it alone; clearing the site's data removes it."
+      ]
+    },
+    {
+      "file": "AI-DISCLOSURE.md",
+      "after": "| [tools/](tools)",
+      "add": [
+        "| [game/](game) | The template's Godot starter. | The starter's code and tests were written by the AI. |"
+      ]
+    }
+  ],
+  "next": [
+    "decide the engine first: docs/GAME-ENGINE.md. This part is for Godot.",
+    "get Godot with node tools/godot.ts --templates web, then try npm run game:test, and npm run game:web after npm run build.",
+    "game/icon.svg is the template's placeholder: draw the game's own."
+  ]
+}

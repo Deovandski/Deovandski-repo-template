@@ -270,6 +270,9 @@ const pagePath = (page: string): string => '/' + page.replace(/index\.html$/, ''
 const pageUrl = (page: string, code?: string): string =>
   `${SITE_URL}${code && code !== 'en' ? '/' + code : ''}${pagePath(page)}`;
 
+/** Folders with one copy for every language: a game in the browser (the "game" part), which has its own. */
+const ONE_COPY = new Set(fs.existsSync(path.join(ROOT, 'game', 'project.godot')) ? ['play'] : []);
+
 /** A link to another page stays inside the language; links to files (CSS, images, /_astro/...) don't change. */
 function langLink(href: string, code: string): string {
   if (!href.startsWith(BASE + '/') || href.startsWith('//')) return href;
@@ -277,7 +280,7 @@ function langLink(href: string, code: string): string {
   const bare = rest.split(/[?#]/)[0];
   const first = bare.split('/')[1] ?? '';
   const file = /\.[a-z0-9]+$/i.test(bare) && !bare.endsWith('.html');
-  if (file || first.startsWith('_') || languages().includes(first)) return href;
+  if (file || first.startsWith('_') || ONE_COPY.has(first) || languages().includes(first)) return href;
   return `${BASE}/${code}${rest}`;
 }
 

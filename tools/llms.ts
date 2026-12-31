@@ -23,6 +23,7 @@ type Doc = ReturnType<typeof parseHTML>['document'];
 interface SiteConfig {
   site: string;
   base: string;
+  hidden?: boolean;
   languages: string[];
 }
 interface Page {
@@ -223,6 +224,10 @@ for (const dir of pageDirs(OUT, langSet)) {
     description: (document.querySelector('meta[name="description"]')?.getAttribute('content') ?? '').trim(),
     body: main ? tidy(toMarkdown(main, url)) : '',
   });
+}
+if (CONFIG.hidden) {
+  console.log('llms: nothing to write, the site is hidden (site.config.json)');
+  process.exit(0);
 }
 if (!pages.length) {
   console.error('llms: no pages found in _site/');

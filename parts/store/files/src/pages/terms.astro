@@ -1,0 +1,16 @@
+---
+// The words are TERMS.md, at the top of the repository: one source for this page and for GitHub. Store pages link here,
+// so this address must not change. From The-Lenders-of-Vraki.
+import { readFileSync } from 'node:fs';
+import { Content } from '../../TERMS.md';
+import Base from '../layouts/Base.astro';
+import { SITE_NAME, site } from '../lib/site';
+
+const draft = readFileSync('TERMS.md', 'utf8').includes('_(');
+if (draft) console.warn('TERMS.md still has _(blanks)_ to fill in. Until then /terms/ stays out of search engines.');
+---
+<Base title="Terms of service" section={SITE_NAME} description="The terms for using it, and who to ask." noindex={draft || site.hidden}>
+  <article class="page prose">
+    <Content />
+  </article>
+</Base>

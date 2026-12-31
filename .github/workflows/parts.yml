@@ -1,0 +1,59 @@
+name: Parts
+
+# Only in the template: makes new repos with the optional parts (parts/README.md) and checks them the way their own CI
+# will. `npm run init` deletes this file together with parts/.
+on:
+  pull_request:
+    paths-ignore: ["content/i18n/**", "**/*.md"]
+  push:
+    branches: [main]
+    paths-ignore: ["content/i18n/**", "**/*.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  new-repo:
+    name: A new repo with ${{ matrix.parts }}
+    if: github.repository == 'Deovandski/Deovandski-repo-template'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        parts: ["copy,game,paper,store", "internal"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Make it
+        env:
+          PARTS: ${{ matrix.parts }}
+        run: npm run init -- New-Repo --name "New Repo" --parts "$PARTS"
+      - run: npm run check
+      - run: npm test
+      - run: npm run format:check
+      - run: npm run build
+      - name: The white paper
+        if: contains(matrix.parts, 'paper')
+        run: npm run paper:check
+      - name: Cache Godot and its web templates (a new checksum file is a new cache)
+        if: contains(matrix.parts, 'game')
+        id: godot-cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-web-${{ runner.os }}-${{ hashFiles('tools/godot.sha512') }}-v1
+      - name: Download Godot, checked against tools/godot.sha512
+        if: contains(matrix.parts, 'game') && steps.godot-cache.outputs.cache-hit != 'true'
+        run: node tools/godot.ts --templates web
+      - name: The game's tests, and its browser version
+        if: contains(matrix.parts, 'game')
+        run: |
+          npm run game:test
+          npm run game:web
