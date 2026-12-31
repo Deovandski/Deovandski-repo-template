@@ -4,14 +4,16 @@
 //   node tools/game-tests.ts saves smoke    only those
 //
 // test_<name>.gd runs without a screen and prints "<NAME> OK" at the end; <name>.tscn is a scene that does the same.
-// Needs Godot (node tools/godot.ts). GODOT names another Godot than ~/godot/godot. From The-Lenders-of-Vraki.
+// Needs Godot (node tools/godot.ts). GODOT names another Godot than the one it installs. From The-Lenders-of-Vraki.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
 const GAME = path.join(import.meta.dirname, '..', 'game');
-const GODOT = process.env.GODOT ?? path.join(os.homedir(), 'godot', 'godot');
+// Where tools/godot.ts puts it: an app on a Mac, one file elsewhere. Also in web-game.ts: change both.
+const editor = process.platform === 'darwin' ? 'Godot.app/Contents/MacOS/Godot' : 'godot';
+const GODOT = process.env.GODOT ?? path.join(os.homedir(), 'godot', editor);
 const MINUTES = 2;
 
 const all = fs.readdirSync(path.join(GAME, 'tests')).flatMap((file) => {
