@@ -61,8 +61,8 @@ await Promise.all(
       const began = Date.now();
       const home = path.join(homes, t.name);
       fs.mkdirSync(home);
-      // Where Godot keeps user://: APPDATA on Windows, XDG_DATA_HOME elsewhere.
-      const { code, out } = await godot(t.run, { ...process.env, APPDATA: home, XDG_DATA_HOME: home });
+      // Where Godot keeps user://: in APPDATA on Windows, in HOME on a Mac, in XDG_DATA_HOME on Linux.
+      const { code, out } = await godot(t.run, { ...process.env, APPDATA: home, HOME: home, XDG_DATA_HOME: home });
       const good = code === 0 && out.includes(`${t.name.toUpperCase()} OK`) && !out.includes('SCRIPT ERROR');
       if (!good) {
         failed++;
