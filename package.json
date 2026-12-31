@@ -10,12 +10,18 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro sync && tsc --noEmit --runExternalCode",
+    "test": "node --test \"tools/test-*.ts\"",
+    "format": "prettier --write \"src/**/*.ts\" \"tools/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"tools/**/*.ts\"",
     "build": "astro build && node tools/prune-originals.ts && node tools/i18n.ts build && node tools/llms.ts && node tools/stats.ts",
     "preview": "node tools/i18n.ts serve",
     "perf": "node tools/perf-budget.ts",
     "i18n": "node tools/i18n.ts",
     "init": "node tools/init.ts",
-    "photos:strip-gps": "node tools/strip-gps.ts"
+    "link-preview": "node tools/link-preview.ts",
+    "photos:resize": "node tools/photos-resize.ts",
+    "photos:strip-gps": "node tools/strip-gps.ts",
+    "template:diff": "node tools/template-diff.ts"
   },
   "dependencies": {
     "astro": "^7.5.3"
@@ -24,6 +30,8 @@
     "@astrojs/ts-content-mapper": "^0.2.1",
     "@types/node": "^22.20.8",
     "linkedom": "^0.18.15",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
     "typescript": "^7.1.2"
   },
   "overrides": {
@@ -31,6 +39,7 @@
       "css-select": "^7.0.0",
       "css-what": "^8.1.0"
     },
-    "css-what": "^8.1.0"
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.0"
   }
 }

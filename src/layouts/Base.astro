@@ -1,14 +1,16 @@
 ---
 // Every page uses this layout: head, header with the gear, footer, the Settings dialog and #ui-strings.
-// Pages pass a title and description; script-written text goes in the "ui-strings" slot (see CLAUDE.md).
+// Pages pass a title and description; script-written text goes in the "ui-strings" slot (see .claude/rules/translations.md).
 import '../styles/site.css';
 import Gear from '../components/Gear.astro';
 import SettingsDialog from '../components/SettingsDialog.astro';
 import PhotoViewer from '../components/reusable/PhotoViewer.astro';
 import NavMenu from '../components/reusable/NavMenu.astro';
 import PixelLoader from '../components/reusable/PixelLoader.astro';
+import WelcomeDialog from '../components/reusable/WelcomeDialog.astro';
 import { LOADER } from '../lib/loader';
 import { BASE, LINK_PREVIEW, NAV, REPO_URL, SITE_NAME, STORAGE_KEY, THEME_COLOR, isCurrent, url } from '../lib/site';
+import { WELCOME, WELCOME_KEY } from '../lib/welcome';
 
 interface Props {
   title: string;
@@ -17,12 +19,14 @@ interface Props {
   section?: string;
   /** Keep this page out of search engines, the sitemap and llms.txt (tools/llms.ts skips noindex pages). */
   noindex?: boolean;
+  /** Greet a first-time visitor here (src/lib/welcome.ts, when it has words). Off on pages nobody starts from. */
+  welcome?: boolean;
   /** A class on <body>, for a page that looks different (the black /debug/ page uses "page-terminal"). */
   bodyClass?: string;
   /** The picture a shared link shows, 1200 x 630, from public/. The site's own (LINK_PREVIEW) by default. */
   image?: { src: string; alt: string };
 }
-const { title, description, section, noindex = false, bodyClass, image = LINK_PREVIEW } = Astro.props;
+const { title, description, section, noindex = false, welcome = true, bodyClass, image = LINK_PREVIEW } = Astro.props;
 const fullTitle = section ? `${title} · ${section}` : title;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 // Every page at <path>/ has a Markdown copy at <path>/index.md, written by tools/llms.ts (the 404 page doesn't).
@@ -114,7 +118,7 @@ const markdownTwin = Astro.url.pathname.endsWith('/') && !/\/404\/?$/.test(Astro
 
     <footer>
       <p>Made by <a href="https://github.com/Deovandski">Deovandski</a>. © 2026 Deovandski Skibinski Junior. Code under the <a href={`${REPO_URL}/blob/main/LICENSE`}>MIT license</a>.</p>
-      <p>Built with AI assistance from the author's originals: <a href={`${REPO_URL}/blob/main/AI-DISCLOSURE.md`}>AI disclosure</a>. <a href={url('#privacy')}>Privacy</a>.</p>
+      <p>Built with AI assistance from the author's originals: <a href={`${REPO_URL}/blob/main/AI-DISCLOSURE.md`}>AI disclosure</a>. <a href={url('privacy/')}>Privacy</a>.</p>
       <p translate="no"><a href={url('llms.txt')}>llms.txt</a> · <a href={url('llms-full.txt')}>llms-full.txt</a></p>
     </footer>
   </div>
@@ -125,8 +129,13 @@ const markdownTwin = Astro.url.pathname.endsWith('/') && !/\/404\/?$/.test(Astro
   </div>
 
   <SettingsDialog />
-  <!-- Every picture opens bigger here ("Pictures are clickable" in CLAUDE.md). -->
+  <!-- Every picture opens bigger here ("Pictures are clickable" in .claude/rules/pictures.md). -->
   <PhotoViewer />
+  {welcome && WELCOME.lines.length > 0 && (
+    <WelcomeDialog title={WELCOME.title} storageKey={WELCOME_KEY} button={WELCOME.button} links={WELCOME.links} after="[data-pixel-loader]">
+      {WELCOME.lines.map((line) => <p>{line}</p>)}
+    </WelcomeDialog>
+  )}
   <script>
     import '../scripts/settings.ts';
   </script>

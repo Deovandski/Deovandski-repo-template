@@ -1,7 +1,7 @@
 name: Website
 
 # Builds the site (Astro, then a translated copy per language from content/i18n/) and deploys it to GitHub Pages.
-# One-time setup: repo Settings > Pages > Build and deployment > Source = "GitHub Actions".
+# One-time setup: repo Settings > Pages > Build and deployment > Source = "GitHub Actions". Until then it only builds.
 on:
   push:
     branches: [main]
@@ -22,8 +22,26 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      pages: ${{ steps.pages.outputs.on }}
     steps:
       - uses: actions/checkout@v7
+
+      # Pages off is a choice, not a failure (a new repo starts that way): build, say so, and skip the deploy. Any other
+      # answer stops the run.
+      - name: Is GitHub Pages on?
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if out=$(gh api "repos/$GITHUB_REPOSITORY/pages" 2>&1); then
+            echo "on=true" >> "$GITHUB_OUTPUT"
+          elif grep -q 'HTTP 404' <<< "$out"; then
+            echo "on=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::GitHub Pages is off, so nothing is deployed. Turn it on under Settings > Pages > Source = GitHub Actions."
+          else
+            echo "$out"; exit 1
+          fi
 
       - uses: actions/setup-node@v7
         with:
@@ -46,7 +64,7 @@ jobs:
           key: astro-${{ runner.os }}-${{ github.sha }}
           restore-keys: astro-${{ runner.os }}-
 
-      - name: Build the site in every language
+      - name: The repo's name, if nobody filled it in yet
         env:
           REPO_NAME: ${{ github.event.repository.name }}
         run: |
@@ -57,9 +75,25 @@ jobs:
             echo "::notice::site.config.json still has the REPO-NAME placeholder; building as $REPO_NAME."
             npm run init -- "$REPO_NAME"
           fi
-          npm run build
 
-      # What each page costs a visitor (perf-budget.json; CLAUDE.md › Performance). It only reports: over budget warns.
+      # Where GitHub serves the site: the custom domain under Settings > Pages, or /<repo>/ on github.io without one. It
+      # goes into the build copy only, so links and styles are right in both. After changing the custom domain, run this
+      # workflow again.
+      - uses: actions/configure-pages@v6
+        id: address
+        if: steps.pages.outputs.on == 'true'
+      - name: The site's address
+        if: steps.pages.outputs.on == 'true'
+        env:
+          ADDRESS: ${{ steps.address.outputs.origin }}${{ steps.address.outputs.base_path }}
+        run: |
+          node tools/address.ts "$ADDRESS"
+          echo "Building for $(node tools/address.ts)" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Build the site in every language
+        run: npm run build
+
+      # What each page costs a visitor (perf-budget.json; .claude/rules/performance.md). It only reports: over budget warns.
       - name: Performance budget
         run: node tools/perf-budget.ts --markdown >> "$GITHUB_STEP_SUMMARY" || echo "::warning::A page is over its performance budget. See the run summary and perf-budget.json."
 
@@ -69,16 +103,16 @@ jobs:
         run: |
           mb=$(du -sm _site | cut -f1)
           echo "Deploying ${mb} MB (GitHub Pages limit: 1024 MB)." | tee -a "$GITHUB_STEP_SUMMARY"
-          if [ "$mb" -gt 800 ]; then echo "::warning::The site is ${mb} MB, close to GitHub Pages' 1 GB limit. See 'Building and deploying' in CLAUDE.md."; fi
-
-      - uses: actions/configure-pages@v6
+          if [ "$mb" -gt 800 ]; then echo "::warning::The site is ${mb} MB, close to GitHub Pages' 1 GB limit. See 'Building and deploying' in .claude/rules/publishing.md."; fi
 
       - uses: actions/upload-pages-artifact@v5
+        if: steps.pages.outputs.on == 'true'
         with:
           path: _site
 
   deploy:
     needs: build
+    if: needs.build.outputs.pages == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
