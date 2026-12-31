@@ -9,7 +9,8 @@ import { after, test } from 'node:test';
 
 const ROOT = path.join(import.meta.dirname, '..');
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'new-repo-'));
-after(() => fs.rmSync(temp, { recursive: true, force: true, maxRetries: 5 }));
+// While coverage is measured (npm run test:report) the copies stay: Node reads them again once every test is done.
+if (!process.env.NODE_V8_COVERAGE) after(() => fs.rmSync(temp, { recursive: true, force: true, maxRetries: 5 }));
 
 const repoFiles = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd: ROOT })
   .toString()

@@ -32,8 +32,18 @@ jobs:
           restore-keys: astro-${{ runner.os }}-
       - name: Type check (TypeScript, .astro files, content schemas)
         run: npm run check
+      # The same tests as npm test, and how much of the code they run.
       - name: Tests (tools/test-*.ts)
-        run: npm test
+        run: npm run test:report
+      - name: Keep the results for the pills
+        if: ${{ !cancelled() && github.event_name == 'push' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: |
+            tests.xml
+            coverage.lcov
+          retention-days: 5
       - name: TypeScript is laid out the same way everywhere (npm run format fixes it)
         run: npm run format:check
       - name: Build the site in every language
@@ -41,6 +51,32 @@ jobs:
       # What each page costs a visitor (perf-budget.json; .claude/rules/performance.md). It only reports: over budget warns.
       - name: Performance budget
         run: node tools/perf-budget.ts --markdown >> "$GITHUB_STEP_SUMMARY" || echo "::warning::A page is over its performance budget. See the run summary and perf-budget.json."
+
+  # The tests and coverage pills at the top of README.md, drawn again after each merge (.claude/rules/publishing.md). The
+  # only job here that may write, and only to the "badges" branch. The script is shared by every repo: it's in Deo-Scripts.
+  pills:
+    name: Pills for the README
+    needs: site
+    if: ${{ !cancelled() && github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: pills
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: test-results
+      - uses: Deovandski/Deo-Scripts/Python/Update-RepoPills@main
+        with:
+          tests: tests.xml
+          coverage: coverage.lcov
+          source: |
+            src/**/*.ts
+            tools/*.ts
+            !tools/test-*.ts
 
   translations:
     name: Translations (reports only, never blocks)

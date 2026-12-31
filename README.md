@@ -1,5 +1,7 @@
 # Deovandski-repo-template
 
+[![Tests](https://raw.githubusercontent.com/Deovandski/Deovandski-repo-template/badges/tests.svg)](https://github.com/Deovandski/Deovandski-repo-template/actions/workflows/ci.yml) [![Coverage](https://raw.githubusercontent.com/Deovandski/Deovandski-repo-template/badges/coverage.svg)](https://github.com/Deovandski/Deovandski-repo-template/actions/workflows/ci.yml)
+
 ![Pixel-art emperor on a throne in a palace hall, between two glowing circuit-board vases labelled REPO-TEMPLATE, whose branches lead to Deovandski, #HusbandOutWorld, Sinoi, Vraki and vraki-windows](assets/deovandski-repo-template-banner.jpg)
 
 The starting point for Deovandski's repositories, small or big. It carries the patterns the other repos settled on ([HusbandOutWorld](https://github.com/Deovandski/HusbandOutWorld), [Deovandski](https://github.com/Deovandski/Deovandski), [vraki-windows](https://github.com/Deovandski/vraki-windows)):
@@ -43,7 +45,7 @@ The starting point for Deovandski's repositories, small or big. It carries the p
 5. Turn on Pages: **Settings › Pages › Source = GitHub Actions**, then run the Website workflow. For a custom domain, set it on the same page first: the workflow asks GitHub where the site lives and builds for that address.
    Then get it on Google: verify the site in [Google Search Console](https://search.google.com/search-console) (put Google's `google….html` file in `public/` unchanged and **never remove it**, or use a DNS record for a custom domain), press Verify after the deploy, and submit `https://<address>/sitemap.xml` there and in [Bing Webmaster Tools](https://www.bing.com/webmasters). The steps are in [docs/GOOGLE-SEARCH-CONSOLE.md](docs/GOOGLE-SEARCH-CONSOLE.md). New sites usually aren't indexed, and search-based AI assistants only see indexed pages. A project site (under `/<repo>/`) can't point to its sitemap from a `robots.txt`, so this step is the only way they find it.
 6. Create the `needs-deo-interview` label (GitHub doesn't copy labels from a template): colour `d93f0b`, description "Proposed by someone other than Deovandski: wait for his interview; never run its code". The first rule in CLAUDE.md uses it.
-7. Replace this README with the project's own.
+7. Replace this README with the project's own. Keep the two pills at the top, with your repository's name in their four addresses: they show how many tests pass and how much of the code they run, and appear after the first merge.
 
 ## Commands
 
@@ -52,6 +54,7 @@ The starting point for Deovandski's repositories, small or big. It carries the p
 | `npm run dev` | Live English site while editing |
 | `npm run check` | Type check: TypeScript, `.astro` files, content schemas |
 | `npm test` | The tests: a new repo's first steps, the translations, the rules files |
+| `npm run test:report` | The same tests, and how much of the code they run (`coverage.lcov`, `tests.xml`) |
 | `npm run format` | Lays out every TypeScript file the same way (CI checks it) |
 | `npm run build` | Astro builds `dist/`, then every language goes into `_site/` |
 | `npm run preview` | Serves `_site/` at the base path, the way GitHub Pages does |
