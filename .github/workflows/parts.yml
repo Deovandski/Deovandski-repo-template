@@ -15,13 +15,20 @@ permissions:
 
 jobs:
   new-repo:
-    name: A new repo with ${{ matrix.parts }}
+    name: A new repo with ${{ matrix.parts }} on ${{ matrix.os }}
     if: github.repository == 'Deovandski/Deovandski-repo-template'
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         parts: ["copy,game,paper,store", "internal"]
+        os: [ubuntu-latest]
+        include: # CI runs on Linux, but the same commands are typed on Windows and macOS too.
+          - { parts: "copy,game,paper,store", os: windows-latest }
+          - { parts: "copy,game,paper,store", os: macos-latest }
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -40,6 +47,19 @@ jobs:
       - name: The white paper
         if: contains(matrix.parts, 'paper')
         run: npm run paper:check
+      # A real copy, from the repo the script itself lives in.
+      - name: The daily copy, without the pull request
+        if: contains(matrix.parts, 'copy')
+        run: |
+          sed -i.bak -e 's|Deovandski/CHANGE-THIS|Deovandski/Deo-Scripts|' -e 's|"CHANGE-THIS"|"Python/Get-DateWeather"|' sync-data.json
+          rm sync-data.json.bak
+          npm run data:copy -- --dry-run
+          test ! -e data
+          npm run data:copy
+          test -s data/examples.json
+          npm run data:check
+          echo '{}' > data/examples.json
+          if npm run data:check; then echo "::error::A copy changed by hand went unnoticed."; exit 1; fi
       - name: Cache Godot and its web templates (a new checksum file is a new cache)
         if: contains(matrix.parts, 'game')
         id: godot-cache
@@ -48,6 +68,8 @@ jobs:
           path: |
             ~/godot
             ~/.local/share/godot/export_templates
+            ~/AppData/Roaming/Godot/export_templates
+            ~/Library/Application Support/Godot/export_templates
           key: godot-web-${{ runner.os }}-${{ hashFiles('tools/godot.sha512') }}-v1
       - name: Download Godot, checked against tools/godot.sha512
         if: contains(matrix.parts, 'game') && steps.godot-cache.outputs.cache-hit != 'true'
