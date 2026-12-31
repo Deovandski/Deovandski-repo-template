@@ -27,7 +27,10 @@ const read = (dir: string, file: string): string => fs.readFileSync(path.join(di
 
 /** Every stored translation of one copy, as one text. */
 const translations = (dir: string): string =>
-  repoFiles.filter((f) => /^content\/i18n\/.*\.json$/.test(f)).map((f) => read(dir, f)).join('\n');
+  repoFiles
+    .filter((f) => /^content\/i18n\/.*\.json$/.test(f))
+    .map((f) => read(dir, f))
+    .join('\n');
 
 /** Only the template has the placeholders: a repo made from it has nothing left to fill in. */
 const isTemplate = JSON.parse(read(ROOT, 'site.config.json')).base === '/REPO-NAME';
@@ -52,12 +55,15 @@ test('a move to another address and back leaves everything as it was', () => {
   const { site, base } = JSON.parse(read(dir, 'site.config.json')) as { site: string; base: string };
   const before = translations(dir);
   run(dir, 'address.ts', 'https://somewhere.example.com');
-  assert.deepEqual({ ...JSON.parse(read(dir, 'site.config.json')), _about: '', languages: [] }, {
-    _about: '',
-    site: 'https://somewhere.example.com',
-    base: '',
-    languages: [],
-  });
+  assert.deepEqual(
+    { ...JSON.parse(read(dir, 'site.config.json')), _about: '', languages: [] },
+    {
+      _about: '',
+      site: 'https://somewhere.example.com',
+      base: '',
+      languages: [],
+    },
+  );
   assert.ok(!read(dir, 'PRIVACY.md').includes(`${site}${base}/`));
   if (base) assert.ok(!translations(dir).includes(`href=\\"${base}/`));
   run(dir, 'address.ts', `${site}${base}/`);
@@ -66,7 +72,8 @@ test('a move to another address and back leaves everything as it was', () => {
 });
 
 test('template:diff tells an older copy from a changed one, and takes the new one', () => {
-  const template = path.join(temp, 'template'), repo = path.join(temp, 'My-Repo');
+  const template = path.join(temp, 'template'),
+    repo = path.join(temp, 'My-Repo');
   const write = (dir: string, file: string, text: string): void => {
     fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
     fs.writeFileSync(path.join(dir, file), text);

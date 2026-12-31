@@ -26,7 +26,9 @@ sharp.cache(false);
 const photos = places
   .filter((p) => named.length || fs.existsSync(p))
   .flatMap((p) =>
-    fs.statSync(p).isDirectory() ? (fs.readdirSync(p, { recursive: true }) as string[]).map((f) => path.join(p, f)) : [p],
+    fs.statSync(p).isDirectory()
+      ? (fs.readdirSync(p, { recursive: true }) as string[]).map((f) => path.join(p, f))
+      : [p],
   )
   .filter((f) => /\.jpe?g$/i.test(f))
   .sort();

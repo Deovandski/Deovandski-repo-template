@@ -30,11 +30,18 @@ test('stored translations are under the hash of their English, in order', () => 
       .map((f) => f.replaceAll('\\', '/'))
       .filter((f) => f === '_shared.json' || /^pages\/.*\.json$/.test(f));
     for (const file of files) {
-      const stored = JSON.parse(fs.readFileSync(path.join(STORE, code, file), 'utf8')) as Record<string, { en: string }>;
+      const stored = JSON.parse(fs.readFileSync(path.join(STORE, code, file), 'utf8')) as Record<
+        string,
+        { en: string }
+      >;
       const keys = Object.keys(stored);
       for (const key of keys) assert.equal(segHash(stored[key].en), key, `${code}/${file}: npm run i18n -- rehash`);
       // In the order `apply` writes them, so two pull requests seldom touch the same lines.
-      assert.deepEqual(keys, keys.toSorted((a, b) => a.localeCompare(b)), `${code}/${file}`);
+      assert.deepEqual(
+        keys,
+        keys.toSorted((a, b) => a.localeCompare(b)),
+        `${code}/${file}`,
+      );
     }
   }
 });

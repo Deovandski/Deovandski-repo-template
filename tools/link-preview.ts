@@ -71,7 +71,9 @@ try {
   if (process.getuid?.() === 0) args.push('--no-sandbox'); // Chrome refuses to start as root without it
   const page = `http://127.0.0.1:${(server.address() as AddressInfo).port}/tools/link-preview.html`;
   const code = await new Promise((done, fail) =>
-    spawn(chrome, [...args, page], { stdio: 'ignore' }).on('error', fail).on('exit', done),
+    spawn(chrome, [...args, page], { stdio: 'ignore' })
+      .on('error', fail)
+      .on('exit', done),
   );
   if (code !== 0 || !fs.existsSync(shot)) throw new Error(`Chrome took no picture (exit code ${code}).`);
   await sharp(shot).resize(1200, 630).jpeg({ quality: 84, mozjpeg: true }).toFile(out);

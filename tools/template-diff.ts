@@ -118,7 +118,10 @@ if (take) {
     spawnSync('git', diff, { cwd: temp, stdio: 'inherit' });
   }
 } else {
-  const found = { same: [], behind: [], changed: [], missing: [] } as Record<Awaited<ReturnType<typeof state>>, string[]>;
+  const found = { same: [], behind: [], changed: [], missing: [] } as Record<
+    Awaited<ReturnType<typeof state>>,
+    string[]
+  >;
   for (const file of files.filter((f) => SHARED.some((s) => s.test(f)))) found[await state(file)].push(file);
   for (const kind of ['behind', 'changed', 'missing'] as const) {
     if (found[kind].length) console.log(`${kind}\n${found[kind].map((f) => `  ${f}`).join('\n')}\n`);

@@ -30,7 +30,14 @@ import { fileURLToPath } from 'node:url';
 
 const RELEASES = 'https://github.com/godotengine/godot/releases/download';
 // What --pin writes down: the standard editors and the export templates.
-const PIN_FILES = ['linux.x86_64.zip', 'linux.arm64.zip', 'win64.exe.zip', 'windows_arm64.exe.zip', 'macos.universal.zip', 'export_templates.tpz'];
+const PIN_FILES = [
+  'linux.x86_64.zip',
+  'linux.arm64.zip',
+  'win64.exe.zip',
+  'windows_arm64.exe.zip',
+  'macos.universal.zip',
+  'export_templates.tpz',
+];
 const LINE = /^([0-9a-fA-F]{128}) [ *](\S+)$/;
 const NAME = /^Godot_v(\d+(?:\.\d+)+-[A-Za-z0-9]+)_(.+)$/;
 const VERSION = /^\d+(?:\.\d+)+-[A-Za-z0-9]+$/;
@@ -43,20 +50,23 @@ function fail(message: string): never {
 
 /** The pinned version and each file's SHA-512, or exit saying what's wrong with the checksum file. */
 function readSums(file: string): { version: string; sums: Map<string, string> } {
-  if (!fs.existsSync(file)) fail(`no checksum file at ${file}. Make one with --pin <version>, for example --pin 4.7.2-stable`);
+  if (!fs.existsSync(file))
+    fail(`no checksum file at ${file}. Make one with --pin <version>, for example --pin 4.7.2-stable`);
   const sums = new Map<string, string>();
   const versions = new Set<string>();
-  fs.readFileSync(file, 'utf8').split('\n').forEach((raw, i) => {
-    const line = raw.trim();
-    if (!line || line.startsWith('#')) return;
-    const m = LINE.exec(line);
-    if (!m) fail(`${file}:${i + 1} isn't '<128 hex characters>  <file name>'`);
-    const name = NAME.exec(m[2]);
-    if (!name) fail(`${file}:${i + 1}: '${m[2]}' isn't a Godot release file (Godot_v<version>_...)`);
-    if (sums.has(m[2])) fail(`${file}:${i + 1}: '${m[2]}' is listed twice`);
-    sums.set(m[2], m[1].toLowerCase());
-    versions.add(name[1]);
-  });
+  fs.readFileSync(file, 'utf8')
+    .split('\n')
+    .forEach((raw, i) => {
+      const line = raw.trim();
+      if (!line || line.startsWith('#')) return;
+      const m = LINE.exec(line);
+      if (!m) fail(`${file}:${i + 1} isn't '<128 hex characters>  <file name>'`);
+      const name = NAME.exec(m[2]);
+      if (!name) fail(`${file}:${i + 1}: '${m[2]}' isn't a Godot release file (Godot_v<version>_...)`);
+      if (sums.has(m[2])) fail(`${file}:${i + 1}: '${m[2]}' is listed twice`);
+      sums.set(m[2], m[1].toLowerCase());
+      versions.add(name[1]);
+    });
   if (!sums.size) fail(`${file} lists no files`);
   if (versions.size > 1) fail(`${file} mixes Godot versions (${[...versions].sort().join(', ')}); it pins one version`);
   return { version: [...versions][0], sums };
@@ -75,9 +85,12 @@ function editorAsset(): string {
 function templatesDir(version: string): string {
   const folder = version.replace('-', '.');
   const home = os.homedir();
-  const base = process.platform === 'win32' ? path.join(process.env.APPDATA || path.join(home, 'AppData/Roaming'), 'Godot')
-    : process.platform === 'darwin' ? path.join(home, 'Library/Application Support/Godot')
-      : path.join(process.env.XDG_DATA_HOME || path.join(home, '.local/share'), 'godot');
+  const base =
+    process.platform === 'win32'
+      ? path.join(process.env.APPDATA || path.join(home, 'AppData/Roaming'), 'Godot')
+      : process.platform === 'darwin'
+        ? path.join(home, 'Library/Application Support/Godot')
+        : path.join(process.env.XDG_DATA_HOME || path.join(home, '.local/share'), 'godot');
   return path.join(base, 'export_templates', folder);
 }
 
@@ -87,7 +100,8 @@ async function sha512Of(file: string): Promise<string> {
   return hash.digest('hex');
 }
 
-const same = (a: string, b: string): boolean => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
+const same = (a: string, b: string): boolean =>
+  a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
 
 /** Downloads url into out and returns its SHA-512. Three tries on a network error. */
 async function fetchTo(url: string, out: string): Promise<string> {
@@ -112,7 +126,10 @@ async function fetchTo(url: string, out: string): Promise<string> {
 async function verified(name: string, version: string, sums: Map<string, string>, cache: string): Promise<string> {
   const full = `Godot_v${version}_${name}`;
   const want = sums.get(full);
-  if (!want) fail(`no pinned checksum for ${full}. Add its line from ${RELEASES}/${version}/SHA512-SUMS.txt (or run --pin ${version}) and review the change`);
+  if (!want)
+    fail(
+      `no pinned checksum for ${full}. Add its line from ${RELEASES}/${version}/SHA512-SUMS.txt (or run --pin ${version}) and review the change`,
+    );
   fs.mkdirSync(cache, { recursive: true });
   const file = path.join(cache, full);
   if (fs.existsSync(file) && same(await sha512Of(file), want)) {
@@ -124,8 +141,10 @@ async function verified(name: string, version: string, sums: Map<string, string>
   const got = await fetchTo(`${RELEASES}/${version}/${full}`, part);
   if (!same(got, want)) {
     fs.rmSync(part, { force: true });
-    fail(`CHECKSUM MISMATCH for ${full}\n  expected ${want}\n  got      ${got}\nThe download was deleted and nothing was installed. `
-      + 'If you meant to change the Godot version, update the checksum file (--pin) in a reviewed change.');
+    fail(
+      `CHECKSUM MISMATCH for ${full}\n  expected ${want}\n  got      ${got}\nThe download was deleted and nothing was installed. ` +
+        'If you meant to change the Godot version, update the checksum file (--pin) in a reviewed change.',
+    );
   }
   fs.renameSync(part, file);
   console.log(`${full}: checksum OK`);
@@ -136,10 +155,13 @@ async function verified(name: string, version: string, sums: Map<string, string>
 function unpack(archive: string, into: string, members: string[] = []): void {
   fs.mkdirSync(into, { recursive: true });
   try {
-    if (process.platform === 'win32') execFileSync('tar', ['-xf', archive, '-C', into, ...members], { stdio: 'inherit' });
+    if (process.platform === 'win32')
+      execFileSync('tar', ['-xf', archive, '-C', into, ...members], { stdio: 'inherit' });
     else execFileSync('unzip', ['-q', '-o', archive, ...members, '-d', into], { stdio: 'inherit' });
   } catch (e) {
-    fail(`couldn't unpack ${path.basename(archive)} (needs ${process.platform === 'win32' ? 'tar' : 'unzip'}): ${(e as Error).message}`);
+    fail(
+      `couldn't unpack ${path.basename(archive)} (needs ${process.platform === 'win32' ? 'tar' : 'unzip'}): ${(e as Error).message}`,
+    );
   }
 }
 
@@ -157,7 +179,10 @@ function installEditor(archive: string, dest: string): string {
     const files = fs.readdirSync(tmp, { recursive: true, withFileTypes: true }).filter((f) => f.isFile());
     if (process.platform === 'win32') {
       for (const f of files) {
-        fs.copyFileSync(path.join(f.parentPath, f.name), path.join(dest, /console/i.test(f.name) ? 'godot_console.exe' : 'godot.exe'));
+        fs.copyFileSync(
+          path.join(f.parentPath, f.name),
+          path.join(dest, /console/i.test(f.name) ? 'godot_console.exe' : 'godot.exe'),
+        );
       }
       return path.join(dest, 'godot.exe');
     }
@@ -191,7 +216,9 @@ function installTemplates(archive: string, kinds: string[], version: string): st
   }
   for (const k of kinds) {
     if (k !== 'all' && !fs.readdirSync(out).some((n) => n.startsWith(`${k}_`))) {
-      fail(`${path.basename(archive)} has no '${k}_*' templates (kinds are the start of the file names: web, android, linux, windows, macos, ios)`);
+      fail(
+        `${path.basename(archive)} has no '${k}_*' templates (kinds are the start of the file names: web, android, linux, windows, macos, ios)`,
+      );
     }
   }
   console.log(`export templates: ${count} files in ${out}`);
@@ -230,7 +257,8 @@ async function pin(version: string, file: string): Promise<void> {
 // ---------------------------------------------------------------- command line
 const argv = process.argv.slice(2);
 const flag = (name: string): boolean => argv.includes(name);
-const value = (name: string): string | null => (argv.includes(name) ? argv[argv.indexOf(name) + 1] ?? fail(`${name} needs a value`) : null);
+const value = (name: string): string | null =>
+  argv.includes(name) ? (argv[argv.indexOf(name) + 1] ?? fail(`${name} needs a value`)) : null;
 const list = (name: string): string[] => {
   const out: string[] = [];
   for (let i = argv.indexOf(name) + 1; i > 0 && i < argv.length && !argv[i].startsWith('--'); i++) out.push(argv[i]);
@@ -244,7 +272,8 @@ const sumsFile = path.resolve(value('--sums') ?? path.join(HERE, 'godot.sha512')
 const dest = path.resolve(value('--dest') ?? path.join(os.homedir(), 'godot'));
 const cache = path.resolve(value('--cache') ?? path.join(os.tmpdir(), 'godot-downloads'));
 const kinds = list('--templates');
-if (flag('--templates') && !kinds.length) fail('--templates needs a kind: web, android, linux, windows, macos, ios or all');
+if (flag('--templates') && !kinds.length)
+  fail('--templates needs a kind: web, android, linux, windows, macos, ios or all');
 
 if (flag('--pin')) {
   await pin(value('--pin')!, sumsFile);
