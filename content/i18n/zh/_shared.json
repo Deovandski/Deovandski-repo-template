@@ -7,6 +7,10 @@
   "en": "Previous photo",
   "t": "上一张照片"
  },
+ "0ad489992e9d": {
+  "en": "That is your settings and the pages saved for offline.",
+  "t": "也就是你的设置和为离线使用保存的页面。"
+ },
  "15c61d430df1": {
   "en": "You’re using the installed app.",
   "t": "你正在使用已安装的应用。"
@@ -27,9 +31,17 @@
   "en": "Text size",
   "t": "文字大小"
  },
+ "5109a4cb080f": {
+  "en": "This removes everything this website keeps in this browser. It then opens as if for the first time. It can’t be undone.",
+  "t": "这会删除本网站在这个浏览器中保留的一切。之后网站会像第一次打开时一样。此操作无法撤销。"
+ },
  "5442e2b64fa0": {
   "en": "GitHub",
   "t": "GitHub"
+ },
+ "554ec65970f7": {
+  "en": "There is no connection, and the website can’t open again without one. Nothing was removed.",
+  "t": "现在没有网络连接，而没有网络，网站就无法重新打开。什么都没有删除。"
  },
  "57f5f5efbc59": {
   "en": "Menu",
@@ -50,6 +62,10 @@
  "89b86ab0e66f": {
   "en": "Language",
   "t": "语言"
+ },
+ "89cce8c8a597": {
+  "en": "Reset everything",
+  "t": "重置所有内容"
  },
  "8f26c6520d61": {
   "en": "Loading",
@@ -87,6 +103,10 @@
   "en": "Settings",
   "t": "设置"
  },
+ "c88a312fc445": {
+  "en": "Start as new",
+  "t": "重新开始"
+ },
  "ccd62e5d37a0": {
   "en": "To install it, open this page in Chrome, Edge or Samsung Internet. On iPhone or iPad: Share, then Add to Home Screen.",
   "t": "要安装，请用 Chrome、Edge 或 Samsung Internet 打开此页面。在 iPhone 或 iPad 上：共享 → 添加到主屏幕。"
@@ -94,6 +114,10 @@
  "cf01481f626d": {
   "en": "Privacy",
   "t": "隐私"
+ },
+ "cfcc82e728f4": {
+  "en": "Reset everything?",
+  "t": "要重置所有内容吗？"
  },
  "d01d900383e4": {
   "en": "Photo",
@@ -118,6 +142,18 @@
  "e5f79aa13bd5": {
   "en": "Install app",
   "t": "安装应用"
+ },
+ "f6f551093606": {
+  "en": "Keep everything",
+  "t": "全部保留"
+ },
+ "f87f7bf69fdc": {
+  "en": "The browser refused, so some things may still be there. Clearing the site’s data in the browser’s own settings removes them.",
+  "t": "浏览器拒绝了，所以有些内容可能还在。在浏览器自己的设置中清除本网站的数据，即可删除它们。"
+ },
+ "fbb688209bea": {
+  "en": "Master reset",
+  "t": "全部重置"
  },
  "fc4a695f02a8": {
   "en": "App",
