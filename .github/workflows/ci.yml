@@ -31,9 +31,13 @@ jobs:
           restore-keys: astro-${{ runner.os }}-
       - name: Type check (TypeScript, .astro files, content schemas)
         run: npm run check
+      - name: Tests (tools/test-*.ts)
+        run: npm test
+      - name: TypeScript is laid out the same way everywhere (npm run format fixes it)
+        run: npm run format:check
       - name: Build the site in every language
         run: npm run build
-      # What each page costs a visitor (perf-budget.json; CLAUDE.md › Performance). It only reports: over budget warns.
+      # What each page costs a visitor (perf-budget.json; .claude/rules/performance.md). It only reports: over budget warns.
       - name: Performance budget
         run: node tools/perf-budget.ts --markdown >> "$GITHUB_STEP_SUMMARY" || echo "::warning::A page is over its performance budget. See the run summary and perf-budget.json."
 
@@ -62,7 +66,7 @@ jobs:
         shell: bash
         run: |
           # The files left out here talk about the placeholder on purpose.
-          left=$(git grep -l 'REPO-NAME' -- ':!README.md' ':!.github/workflows' ':!tools/init.ts' || true)
+          left=$(git grep -l 'REPO-NAME' -- ':!README.md' ':!.github/workflows' ':!tools/init.ts' ':!tools/template-diff.ts' ':!tools/test-new-repo.ts' || true)
           if [ -n "$left" ]; then
             echo "::warning::REPO-NAME is still in these files; see 'Starting a new repo' in README.md:"
             echo "$left"
@@ -132,7 +136,7 @@ jobs:
       - name: Look for GPS locations in every picture
         run: |
           node tools/strip-gps.ts --check || {
-            echo "::error::A picture carries a location (listed above). Run 'npm run photos:strip-gps' and commit. The branch still holds the old copy: see 'Photos carry no location' in CLAUDE.md before merging."
+            echo "::error::A picture carries a location (listed above). Run 'npm run photos:strip-gps' and commit. The branch still holds the old copy: see 'Photos carry no location' in .claude/rules/pictures.md before merging."
             exit 1
           }
 

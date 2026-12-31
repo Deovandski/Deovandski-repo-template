@@ -33,7 +33,7 @@ export const REPO_URL = 'https://github.com/Deovandski/REPO-NAME';
  *  a file under src/pages/ and, if it belongs in the menu, a line here. An empty list shows no menu at all. */
 export const NAV: { href: string; label: string }[] = [
   { href: url('notes/'), label: 'Notes' },
-  { href: url('#privacy'), label: 'Privacy' },
+  { href: url('privacy/'), label: 'Privacy' },
   { href: REPO_URL, label: 'GitHub' },
 ];
 

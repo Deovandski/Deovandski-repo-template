@@ -9,7 +9,14 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'dist', '_site', '.astro']);
-const SKIP_FILES = new Set(['README.md', 'package-lock.json', 'tools/init.ts']);
+/** Left alone: they talk about the placeholder on purpose (the same list as in ci.yml). */
+const SKIP_FILES = new Set([
+  'README.md',
+  'package-lock.json',
+  'tools/init.ts',
+  'tools/template-diff.ts',
+  'tools/test-new-repo.ts',
+]);
 const SKIP_PATH = /^\.github\/workflows\//;
 const TEXT = /\.(astro|ts|mjs|js|json|md|css|html|yml|yaml|svg|txt)$|^(LICENSE|CLAUDE\.md)$/;
 
@@ -38,14 +45,23 @@ for (const p of files(ROOT)) {
   const before = fs.readFileSync(p, 'utf8');
   let after = before.replaceAll('REPO-NAME', repo);
   if (display && rel.startsWith('src/')) after = after.replaceAll('Project name', display);
-  if (after !== before) { fs.writeFileSync(p, after); changed++; console.log(`  ${rel}`); }
+  if (after !== before) {
+    fs.writeFileSync(p, after);
+    changed++;
+    console.log(`  ${rel}`);
+  }
 }
 
 // The npm package carries the repo's name too.
 for (const f of ['package.json', 'package-lock.json']) {
-  const p = path.join(ROOT, f), before = fs.readFileSync(p, 'utf8');
+  const p = path.join(ROOT, f),
+    before = fs.readFileSync(p, 'utf8');
   const after = before.replaceAll('"name": "deovandski-repo-template-site"', `"name": "${repo.toLowerCase()}-site"`);
-  if (after !== before) { fs.writeFileSync(p, after); changed++; console.log(`  ${f}`); }
+  if (after !== before) {
+    fs.writeFileSync(p, after);
+    changed++;
+    console.log(`  ${f}`);
+  }
 }
 
 // The stored translations hold "Project name" too, in English and as each language says it. The project's own name goes
@@ -59,7 +75,8 @@ if (display) {
     const shards = (fs.readdirSync(dir, { recursive: true }) as string[])
       .filter((f) => f === '_shared.json' || /^pages[/\\].*\.json$/.test(f))
       .map((f) => ({ p: path.join(dir, f), store: JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as Store }));
-    const word = shards.flatMap(({ store }) => Object.values(store)).find((v) => v.en === 'Project name')?.t ?? 'Project name';
+    const word =
+      shards.flatMap(({ store }) => Object.values(store)).find((v) => v.en === 'Project name')?.t ?? 'Project name';
     for (const { p, store } of shards) {
       const named = Object.values(store).filter((v) => v.en?.includes('Project name'));
       if (!named.length) continue;
@@ -74,4 +91,6 @@ if (display) {
 }
 console.log(`Replaced the placeholders in ${changed} files.`);
 execFileSync(process.execPath, [path.join(ROOT, 'tools', 'i18n.ts'), 'rehash'], { stdio: 'inherit' });
-console.log('Next: rewrite src/pages/ with the project\'s content, then `npm run check` and `npm run build`. See README.md.');
+console.log(
+  "Next: rewrite src/pages/ with the project's content, then `npm run check` and `npm run build`. See README.md.",
+);

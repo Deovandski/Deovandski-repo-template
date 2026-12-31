@@ -39,25 +39,35 @@ if (next === now) {
 
 /** Changes a file, and says so when there was something to change. */
 function change(file: string, edit: (text: string) => string): boolean {
-  const before = fs.readFileSync(file, 'utf8'), after = edit(before);
+  const before = fs.readFileSync(file, 'utf8'),
+    after = edit(before);
   if (after === before) return false;
   fs.writeFileSync(file, after);
   return true;
 }
 
-change(CONFIG, (text) => text
-  .replace(`"site": ${JSON.stringify(site)}`, () => `"site": ${JSON.stringify(newSite)}`)
-  .replace(`"base": ${JSON.stringify(base)}`, () => `"base": ${JSON.stringify(newBase)}`));
+change(CONFIG, (text) =>
+  text
+    .replace(`"site": ${JSON.stringify(site)}`, () => `"site": ${JSON.stringify(newSite)}`)
+    .replace(`"base": ${JSON.stringify(base)}`, () => `"base": ${JSON.stringify(newBase)}`),
+);
 const written = JSON.parse(fs.readFileSync(CONFIG, 'utf8')) as { site: string; base: string };
-if (`${written.site}${written.base}/` !== next) throw new Error('site.config.json could not be changed: is "site" or "base" laid out differently?');
+if (`${written.site}${written.base}/` !== next)
+  throw new Error('site.config.json could not be changed: is "site" or "base" laid out differently?');
 
 const stores = path.join(ROOT, 'content', 'i18n');
-const translations = (fs.readdirSync(stores, { recursive: true }) as string[]).filter((f) => f.endsWith('.json')).map((f) => path.join(stores, f));
+const translations = (fs.readdirSync(stores, { recursive: true }) as string[])
+  .filter((f) => f.endsWith('.json'))
+  .map((f) => path.join(stores, f));
 /** The links inside the site, as a translation keeps them (href=\"/privacy/\"): from the old base path to the new one. */
-const inside = (text: string): string => text.replace(/((?:href|src)=\\")(\/[^"\\]*)/g, (all: string, attr: string, to: string) =>
-  to.startsWith(`${base}/`) && !to.startsWith('//') ? attr + newBase + to.slice(base.length) : all);
+const inside = (text: string): string =>
+  text.replace(/((?:href|src)=\\")(\/[^"\\]*)/g, (all: string, attr: string, to: string) =>
+    to.startsWith(`${base}/`) && !to.startsWith('//') ? attr + newBase + to.slice(base.length) : all,
+  );
 const changed = [
-  ...FILES.map((f) => path.join(ROOT, f)).filter((f) => fs.existsSync(f) && change(f, (text) => text.replaceAll(now, next))),
+  ...FILES.map((f) => path.join(ROOT, f)).filter(
+    (f) => fs.existsSync(f) && change(f, (text) => text.replaceAll(now, next)),
+  ),
   ...translations.filter((f) => change(f, (text) => inside(text.replaceAll(now, next)))),
 ];
 console.log(`${now} -> ${next} in site.config.json and ${changed.length} other files.`);
