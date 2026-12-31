@@ -7,8 +7,9 @@ The starting point for Deovandski's repositories, small or big. It carries the p
 - **Astro + TypeScript.** One page to start; more pages and Markdown content collections when the repo grows, with no change of stack. Why this stack: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 - **A website in 15 languages**, translated ahead of time and only where the English changed ([tools/i18n.ts](tools/i18n.ts), [content/i18n/](content/i18n)). The settings menu, header and footer come already translated.
 - **Readable by AI tools:** every build writes `llms.txt`, `llms-full.txt`, a Markdown copy of each page and `sitemap.xml` ([tools/llms.ts](tools/llms.ts)).
-- **A Settings gear** (top right) with Language, "Want a language added?" and Text size, remembered in the browser.
+- **A Settings gear** (top right) with Language, "Want a language added?" and Text size, remembered in the browser, then Install app, Stats for nerds and Master reset.
 - **Claude rules** in [CLAUDE.md](CLAUDE.md), read every time, and [.claude/rules/](.claude/rules), one file per subject, read when the work touches it: what to run before a PR, where things go, translation rules, names by sound, no secrets in git, and, first of all, outside contributions: flagged for Deo's interview, never run.
+- **Ready-made parts** in [src/components/reusable/](src/components/reusable/README.md): menu, photo viewer, loading screen, install and share buttons, a first-visit welcome (off until you write it), a pill switch, and pan and zoom for a big drawing.
 - **Honest docs:** [AI-DISCLOSURE.md](AI-DISCLOSURE.md) (IBM-style attribution statement and a file-by-file table), [PRIVACY.md](PRIVACY.md) (also the site's `/privacy/` page), [SECURITY.md](SECURITY.md), and a [LICENSE](LICENSE) that is MIT for code and lists what it does not cover (the Vraki typeface, the #HusbandOutWorld series and its trademarks).
 - **Workflows:** CI (type check, tests, code layout, build, translation coverage report, leftover placeholders, no secrets) and Website (build and deploy to GitHub Pages).
 - **"Add a language" and "Change request" issue forms** and a PR template with an AI-assistance checkbox.
