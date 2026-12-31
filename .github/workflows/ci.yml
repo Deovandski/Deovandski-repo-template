@@ -33,7 +33,7 @@ jobs:
         run: npm run check
       - name: Build the site in every language
         run: npm run build
-      # What each page costs a visitor (perf-budget.json; CLAUDE.md › Performance). It only reports: over budget warns.
+      # What each page costs a visitor (perf-budget.json; .claude/rules/performance.md). It only reports: over budget warns.
       - name: Performance budget
         run: node tools/perf-budget.ts --markdown >> "$GITHUB_STEP_SUMMARY" || echo "::warning::A page is over its performance budget. See the run summary and perf-budget.json."
 
@@ -132,7 +132,7 @@ jobs:
       - name: Look for GPS locations in every picture
         run: |
           node tools/strip-gps.ts --check || {
-            echo "::error::A picture carries a location (listed above). Run 'npm run photos:strip-gps' and commit. The branch still holds the old copy: see 'Photos carry no location' in CLAUDE.md before merging."
+            echo "::error::A picture carries a location (listed above). Run 'npm run photos:strip-gps' and commit. The branch still holds the old copy: see 'Photos carry no location' in .claude/rules/pictures.md before merging."
             exit 1
           }
 

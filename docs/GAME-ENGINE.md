@@ -48,7 +48,7 @@ As of December 25, 2026. **Prices and versions change, so check them again befor
 - **iPhones:** Godot's documentation says [Safari has WebGL problems other browsers don't](https://docs.godotengine.org/fr/4.5/_sources/tutorials/export/exporting_for_web.rst.txt), and that the export without threads works very well there. So export without threads, and test on a real iPhone early. [iOS 15 couldn't open a Godot 4.7 game](https://forum.godotengine.org/t/html5-export-doesnt-work-on-ios-15-8/142529), in one report.
 - **A hidden browser tab pauses the game.** A game that runs on a clock has to catch up when the tab comes back.
 
-To start, see "Add a Godot game" in [CLAUDE.md](../CLAUDE.md).
+To start, see "Add a Godot game" in [.claude/rules/games.md](../.claude/rules/games.md).
 
 ## If the answer isn't clear
 
