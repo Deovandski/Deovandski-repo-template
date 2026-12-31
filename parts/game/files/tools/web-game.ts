@@ -12,7 +12,9 @@ import os from 'node:os';
 import path from 'node:path';
 
 const ROOT = path.join(import.meta.dirname, '..');
-const GODOT = process.env.GODOT ?? path.join(os.homedir(), 'godot', 'godot');
+// Where tools/godot.ts puts it: an app on a Mac, one file elsewhere. Also in game-tests.ts: change both.
+const editor = process.platform === 'darwin' ? 'Godot.app/Contents/MacOS/Godot' : 'godot';
+const GODOT = process.env.GODOT ?? path.join(os.homedir(), 'godot', editor);
 const out = path.resolve(ROOT, process.argv[2] ?? '_site/play');
 
 fs.mkdirSync(out, { recursive: true });

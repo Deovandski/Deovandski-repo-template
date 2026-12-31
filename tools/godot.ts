@@ -155,8 +155,13 @@ async function verified(name: string, version: string, sums: Map<string, string>
 function unpack(archive: string, into: string, members: string[] = []): void {
   fs.mkdirSync(into, { recursive: true });
   try {
+    // By its full path: in Git Bash, plain `tar` is another one, which can't read a zip.
     if (process.platform === 'win32')
-      execFileSync('tar', ['-xf', archive, '-C', into, ...members], { stdio: 'inherit' });
+      execFileSync(
+        path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe'),
+        ['-xf', archive, '-C', into, ...members],
+        { stdio: 'inherit' },
+      );
     else execFileSync('unzip', ['-q', '-o', archive, ...members, '-d', into], { stdio: 'inherit' });
   } catch (e) {
     fail(
