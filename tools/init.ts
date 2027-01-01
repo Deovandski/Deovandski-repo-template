@@ -95,7 +95,5 @@ if (display && fs.existsSync(stores)) {
 }
 console.log(`Replaced the placeholders in ${changed} files.`);
 execFileSync(process.execPath, [path.join(ROOT, 'tools', 'i18n.ts'), 'rehash'], { stdio: 'inherit' });
-console.log(
-  "Next: rewrite src/pages/ with the project's content, then `npm run check` and `npm run build`. See README.md.",
-);
+console.log('Next: docs/NEW-REPO.md, the checklist of what is left, from the content to the settings on GitHub.');
 printSteps(todo);
