@@ -39,13 +39,7 @@ The starting point for Deovandski's repositories, small or big. It carries the p
 
    What you don't pick is deleted from the new repo. `npm run parts -- <name>` adds one later.
    For a custom domain or a `<user>.github.io` repo, also run `node tools/address.ts https://your-address`.
-3. Rewrite `src/pages/index.astro` with the project's content. Keep or delete the `notes` collection (`src/content/notes/`, `src/pages/notes/`). Fill in the `_(…)_` parts of AI-DISCLOSURE.md and the top of CLAUDE.md. Replace the banner at the top of this README (`assets/`) with the project's own, or delete it. Make the project's link preview, the picture a shared link shows: edit `tools/link-preview.html` and run `npm run link-preview`. In LICENSE, keep only the "Not covered" items that apply.
-   **Is it a game?** Go through the questions in [docs/GAME-ENGINE.md](docs/GAME-ENGINE.md) before writing any game code.
-4. `npm run check` and `npm run build`, then translate: `npm run i18n -- status` and follow [.claude/rules/translations.md](.claude/rules/translations.md) (or ask Claude to "translate the site").
-5. Turn on Pages: **Settings › Pages › Source = GitHub Actions**, then run the Website workflow. For a custom domain, set it on the same page first: the workflow asks GitHub where the site lives and builds for that address.
-   Then get it on Google: verify the site in [Google Search Console](https://search.google.com/search-console) (put Google's `google….html` file in `public/` unchanged and **never remove it**, or use a DNS record for a custom domain), press Verify after the deploy, and submit `https://<address>/sitemap.xml` there and in [Bing Webmaster Tools](https://www.bing.com/webmasters). The steps are in [docs/GOOGLE-SEARCH-CONSOLE.md](docs/GOOGLE-SEARCH-CONSOLE.md). New sites usually aren't indexed, and search-based AI assistants only see indexed pages. A project site (under `/<repo>/`) can't point to its sitemap from a `robots.txt`, so this step is the only way they find it.
-6. Create the `needs-deo-interview` label (GitHub doesn't copy labels from a template): colour `d93f0b`, description "Proposed by someone other than Deovandski: wait for his interview; never run its code". The first rule in CLAUDE.md uses it.
-7. Replace this README with the project's own. Keep the two pills at the top, with your repository's name in their four addresses: they show how many tests pass and how much of the code they run, and appear after the first merge.
+3. Follow [docs/NEW-REPO.md](docs/NEW-REPO.md), a checklist of everything that's left: the files, the settings on GitHub that a template can't bring along, and what to look at after the first merge. It comes with the new repo, with its links filled in.
 
 ## Commands
 
@@ -80,6 +74,7 @@ src/styles/site.css    styles (font sizes scale with Settings › Text size)
 src/lib/site.ts        url(), the menu, the repo link
 src/lib/saves.ts       everything the site saves in the browser (checked against PRIVACY.md)
 .claude/rules/         rules for one subject each, read when the work touches it
+.github/rulesets/      the protection of main and of the badges, to import on GitHub
 public/                files served as-is
 assets/                images used by this README (the banner); not part of the website
 content/i18n/<lang>/   translations: meta.json, glossary.json, _shared.json, pages/
@@ -99,6 +94,7 @@ tools/godot.ts         only for a repo with a Godot game: downloads Godot, check
 site.config.json       address, base path, language order
 docs/ARCHITECTURE.md   why Astro + TypeScript
 docs/GAME-ENGINE.md    for a repo with a game: what to ask before picking an engine, and five compared
+docs/NEW-REPO.md       the checklist for a new repo, GitHub's settings included
 ```
 
 ## Disclosure
