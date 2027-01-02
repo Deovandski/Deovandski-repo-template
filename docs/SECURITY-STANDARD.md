@@ -54,7 +54,7 @@ Not covered, so look at them by hand:
 - **Actions from GitHub (`actions/…`, `github/…`) and Deovandski's own** are used by major version (`actions/checkout@v7`). They take fixes by themselves, so Dependabot only writes for a new major version.
 - **Anybody else's action** is used by its full commit, with the version in a comment (`uses: owner/name@<40 characters> # v2.3.1`), because its owner can move a version number to other code. Better still, do without it: `gh` is on every GitHub machine and makes releases too. Dependabot updates a commit, but GitHub sends no alerts for one.
 - A repo may be stricter. Sinoi-the-fisherman uses commits everywhere, and Wizard-Deo-Solutions has GitHub's lockfile (`actions.lock`). Both can stay.
-- **`permissions: contents: read`** at the top of every workflow. A job that has to write asks for it itself.
+- **`permissions: contents: read`** at the top of every workflow. A job that has to write asks for it itself. In `pages.yml` only `deploy` may publish: `build` runs `npm ci`, which is other people's code. `npm test` checks the top of each file.
 
 ## 4. In the repo
 - A **SECURITY.md** that points to private vulnerability reporting.
@@ -69,7 +69,14 @@ Not covered, so look at them by hand:
 | A CodeQL finding | The repo's project | Fix it, or dismiss it with a reason |
 | A secret that was found | Deo | **Replace the key first, at the service it belongs to.** Deleting it from git isn't enough: assume somebody has it |
 
-Claude can't see the alerts from a cloud session: GitHub answers "not accessible". Deo passes one on, or `npm audit` shows most of them.
+Claude can't see the alerts from a cloud session: GitHub answers "not accessible". Deo passes one on, or Claude looks by itself:
+- **Packages:** `npm audit` shows most of them.
+- **CodeQL:** the program is free to run on public repos, and takes about a minute per language. Get `codeql-bundle-linux64.tar.gz` (about 700 MB) from the newest `codeql-bundle-…` under [codeql-action's releases](https://github.com/github/codeql-action/releases), and unpack it outside the repo. Then, for `javascript`, `actions`, `python` and so on:
+  ```
+  codeql database create db --language=javascript --source-root=<a fresh clone>
+  codeql database analyze db codeql/javascript-queries:codeql-suites/javascript-code-scanning.qls --format=csv --output=findings.csv
+  ```
+  No lines in the file means no findings. A fresh clone keeps `node_modules/` out of it.
 
 ## Left out, and why
 - **The dependency review check on pull requests.** The alerts say the same minutes after a merge, and it would be one more check to look after in every repo.
