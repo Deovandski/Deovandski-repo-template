@@ -35,7 +35,7 @@ Copy [the template's](https://github.com/Deovandski/Deovandski-repo-template/blo
 | Any workflow | `github-actions` |
 | `package.json` | `github-actions`, `npm` |
 | .NET projects in use | `github-actions`, `nuget` |
-| A Python `requirements.txt` with version numbers | `github-actions`, `pip` |
+| A Python `requirements.txt` with exact versions (`pillow==13.0.0`) | `github-actions`, `pip` |
 | Rust | `github-actions`, `cargo`, `rust-toolchain` |
 
 Every block has the same four things:
@@ -47,6 +47,7 @@ Every block has the same four things:
 Not covered, so look at them by hand:
 - **Godot.** Dependabot doesn't know it. Its version is in `tools/godot.sha512`.
 - **Gradle files that must match Godot's build template** get no block: they move with Godot.
+- **A `requirements.txt` with ranges** (`pillow>=12,<14`) gets a pull request per package, outside the group, that only rewrites the range. HusbandOutWorld got three at once. Write exact versions there.
 - **A `requirements.txt` without version numbers** always installs the newest, so there is nothing to update. That's fine for checks, in a job that can only read. Anything that builds or publishes needs version numbers.
 - **Packages in `legacy/`.** Never merge a pull request that changes an original. Close it, and dismiss the alert as "Vulnerable code is not actually used".
 
