@@ -95,6 +95,7 @@ site.config.json       address, base path, language order
 docs/ARCHITECTURE.md   why Astro + TypeScript
 docs/GAME-ENGINE.md    for a repo with a game: what to ask before picking an engine, and five compared
 docs/NEW-REPO.md       the checklist for a new repo, GitHub's settings included
+docs/SECURITY-STANDARD.md  Dependabot, code scanning and secrets, for every repo (only in the template; others link to it)
 ```
 
 ## Disclosure

@@ -30,7 +30,14 @@ const names: Names = { repo, site: display };
 // The parts first, so what they bring gets the names too. Whatever wasn't picked goes: the template keeps it.
 const parts = path.join(ROOT, 'parts');
 const todo = picked.length ? await addParts(ROOT, parts, picked, names) : [];
-for (const f of ['parts', '.github/workflows/nightly.yml', '.github/workflows/parts.yml']) {
+// The security standard goes too: every repo links to the template's, the only copy.
+const templateOnly = [
+  'parts',
+  '.github/workflows/nightly.yml',
+  '.github/workflows/parts.yml',
+  'docs/SECURITY-STANDARD.md',
+];
+for (const f of templateOnly) {
   fs.rmSync(path.join(ROOT, f), { recursive: true, force: true });
 }
 
