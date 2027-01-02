@@ -21,9 +21,10 @@ bring along and only Deo can change. Tick a box by putting an `x` in it, and del
   - Required checks, each on its own line: **Site checks and builds**, **No secrets or signing keys**, **No photo carries a location**. A game adds **Godot (checked download, only when there's a Godot project)**.
 - [ ] **Protect the badges:** the same with [`.github/rulesets/badges.json`](../.github/rulesets/badges.json). It only stops the `badges` branch from being deleted. Tick nothing else, or the badges can't be redrawn.
 - [ ] **Other people's code waits for you:** [Settings › Actions › General](https://github.com/Deovandski/REPO-NAME/settings/actions) › **Require approval for all external contributors**.
-- [ ] **Security:** [Settings › Advanced Security](https://github.com/Deovandski/REPO-NAME/settings/security_analysis). Turn on:
+- [ ] **Security:** [Settings › Advanced Security](https://github.com/Deovandski/REPO-NAME/settings/security_analysis). Why each one: [the security standard](https://github.com/Deovandski/Deovandski-repo-template/blob/main/docs/SECURITY-STANDARD.md). Turn on:
   - **Private vulnerability reporting**: SECURITY.md sends people there, and it's off in a new repo.
-  - **Dependabot alerts** and **Dependabot security updates**. The weekly updates in `.github/dependabot.yml` work without them, but don't know which ones are urgent.
+  - **Dependabot alerts**, **Dependabot malware alerts** and **Dependabot security updates**. The monthly updates in `.github/dependabot.yml` work without them, but then a security fix waits for the month too.
+  - **CodeQL analysis** › **Set up** › **Default** › **Enable CodeQL**. It reads the code for security mistakes. It reports, and doesn't block a merge.
   - **Secret Protection** and **Push protection**, if they're off.
 - [ ] **Tidy branches:** [Settings › General](https://github.com/Deovandski/REPO-NAME/settings) › **Automatically delete head branches**.
 - [ ] **Labels:** in [Labels](https://github.com/Deovandski/REPO-NAME/labels), make the two that the files here use:

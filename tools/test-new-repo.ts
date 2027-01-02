@@ -47,7 +47,8 @@ test('init fills in the names everywhere, translations included', { skip: !isTem
   const dir = copy('init');
   run(dir, 'init.ts', 'My-New-Site', '--name', 'My New Site');
   // The files that talk about the placeholder on purpose (the same list as in ci.yml).
-  const about = /^(README\.md|\.github\/workflows\/.*|tools\/(init|names|test-new-repo)\.ts|parts\/.*)$/;
+  const about =
+    /^(README\.md|\.github\/workflows\/.*|tools\/(init|names|test-new-repo)\.ts|parts\/.*|docs\/SECURITY-STANDARD\.md)$/;
   for (const file of repoFiles) {
     if (!about.test(file)) assert.ok(!read(dir, file).includes('REPO-NAME'), `${file} still says REPO-NAME`);
   }
