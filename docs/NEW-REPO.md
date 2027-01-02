@@ -11,7 +11,7 @@ bring along and only Deo can change. Tick a box by putting an `x` in it, and del
 - [ ] The `_(…)_` parts of AI-DISCLOSURE.md, and the top of CLAUDE.md.
 - [ ] LICENSE: keep only the "Not covered" items that apply.
 - [ ] The link preview, the picture a shared link shows: edit `tools/link-preview.html`, then `npm run link-preview`.
-- [ ] A README of its own. Keep the two badges at the top, with this repo's name in their four addresses. Replace or delete the banner in `assets/`.
+- [ ] A README of its own. Keep the three badges at the top, with this repo's name in their addresses. In `ci.yml`, `group:` is its orchestration group: the name of the Claude project that looks after it. Replace or delete the banner in `assets/`.
 - [ ] `npm run check`, `npm test` and `npm run build` pass.
 
 ## 2. The settings on GitHub (Deo)
@@ -36,8 +36,8 @@ Does the repo have the `copy` part? It also needs **Settings › Actions › Gen
 
 ## 3. After the first merge
 - [ ] The website opens, and so does one translated language.
-- [ ] The two badges show in the README.
-- [ ] A row in [Repo-Badges' table](https://github.com/Deovandski/Repo-Badges#readme), by pull request (Claude).
+- [ ] The three badges show in the README.
+- [ ] A row in [Repo-Badges' table](https://github.com/Deovandski/Repo-Badges#who-uses-it) with its group, and one under its group in [Deo's profile](https://github.com/Deovandski/Deovandski#readme), by pull request (Claude).
 - [ ] The site is on Google and Bing: [GOOGLE-SEARCH-CONSOLE.md](GOOGLE-SEARCH-CONSOLE.md).
 - [ ] The translations: `npm run i18n -- status`, and [translations.md](../.claude/rules/translations.md).
 

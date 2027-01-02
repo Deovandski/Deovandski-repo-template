@@ -1,6 +1,6 @@
 # Deovandski-repo-template
 
-[![Tests](https://raw.githubusercontent.com/Deovandski/Deovandski-repo-template/badges/tests.svg)](https://github.com/Deovandski/Deovandski-repo-template/actions/workflows/ci.yml) [![Coverage](https://raw.githubusercontent.com/Deovandski/Deovandski-repo-template/badges/coverage.svg)](https://github.com/Deovandski/Deovandski-repo-template/actions/workflows/ci.yml)
+[![Group](https://raw.githubusercontent.com/Deovandski/Deovandski-repo-template/badges/group.svg)](https://github.com/Deovandski/Repo-Badges#who-uses-it) [![Tests](https://raw.githubusercontent.com/Deovandski/Deovandski-repo-template/badges/tests.svg)](https://github.com/Deovandski/Deovandski-repo-template/actions/workflows/ci.yml) [![Coverage](https://raw.githubusercontent.com/Deovandski/Deovandski-repo-template/badges/coverage.svg)](https://github.com/Deovandski/Deovandski-repo-template/actions/workflows/ci.yml)
 
 ![Pixel-art emperor on a throne in a palace hall, between two glowing circuit-board vases labelled REPO-TEMPLATE, whose branches lead to Deovandski, #HusbandOutWorld, Sinoi, Vraki and vraki-windows](assets/deovandski-repo-template-banner.jpg)
 
